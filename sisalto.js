@@ -133,17 +133,17 @@ const SISALTO = {
     joukkueet: [
       { sija: 1, lyhenne: "UPL", vari1: "#2b5cb8", vari2: "#0e1f44", nimi: "Uplakers", o: 4, v: 4, h: 0, jv: 0, p: 8, oma: false },
       { sija: 2, lyhenne: "LÄK", vari1: "#d0202e", vari2: "#4a0a10", nimi: "LäKi", o: 3, v: 2, h: 0, jv: 0, p: 5, oma: false },
-      { sija: 3, lyhenne: "VG", vari1: "#f2c200", vari2: "#4a3a00", nimi: "VG-62", o: 2, v: 2, h: 0, jv: 0, p: 4, oma: false },
-      { sija: 4, lyhenne: "ROC", vari1: "#e8791f", vari2: "#2a1405", nimi: "Rockets", o: 3, v: 2, h: 1, jv: 0, p: 4, oma: false },
-      { sija: 5, lyhenne: "KIE", vari1: "#2b5cb8", vari2: "#0e1f44", nimi: "Kiekko-Ahma", o: 2, v: 1, h: 1, jv: 0, p: 2, oma: false },
-      { sija: 6, lyhenne: "TUT", vari1: "#d0202e", vari2: "#4a0a10", nimi: "TuTo Ak", o: 3, v: 1, h: 2, jv: 0, p: 2, oma: false },
+      { sija: 3, lyhenne: "KIE", vari1: "#2b5cb8", vari2: "#0e1f44", nimi: "Kiekko-Ahma", o: 3, v: 2, h: 1, jv: 0, p: 4, oma: false },
+      { sija: 4, lyhenne: "VG", vari1: "#f2c200", vari2: "#4a3a00", nimi: "VG-62", o: 2, v: 2, h: 0, jv: 0, p: 4, oma: false },
+      { sija: 5, lyhenne: "ROC", vari1: "#e8791f", vari2: "#2a1405", nimi: "Rockets", o: 3, v: 2, h: 1, jv: 0, p: 4, oma: false },
+      { sija: 6, lyhenne: "RNK", vari1: "#f0c419", vari2: "#4a3c05", nimi: "RNK", o: 2, v: 1, h: 1, jv: 0, p: 2, oma: false },
       { sija: 7, lyhenne: "KUK", vari1: "#e8791f", vari2: "#2a1405", nimi: "KuKi", o: 2, v: 1, h: 1, jv: 0, p: 2, oma: false },
-      { sija: 8, lyhenne: "TAP", vari1: "#2b5cb8", vari2: "#0e1f44", nimi: "Tappara Akatemia", o: 3, v: 1, h: 2, jv: 0, p: 2, oma: false },
-      { sija: 9, lyhenne: "SPI", vari1: "#e8eef5", vari2: "#8fa0b8", nimi: "Spirit of Hockey", o: 1, v: 0, h: 0, jv: 0, p: 1, oma: true },
-      { sija: 10, lyhenne: "RNK", vari1: "#f0c419", vari2: "#4a3c05", nimi: "RNK", o: 1, v: 0, h: 1, jv: 0, p: 0, oma: false },
+      { sija: 8, lyhenne: "TUT", vari1: "#d0202e", vari2: "#4a0a10", nimi: "TuTo Ak", o: 4, v: 1, h: 3, jv: 0, p: 2, oma: false },
+      { sija: 9, lyhenne: "TAP", vari1: "#2b5cb8", vari2: "#0e1f44", nimi: "Tappara Akatemia", o: 3, v: 1, h: 2, jv: 0, p: 2, oma: false },
+      { sija: 10, lyhenne: "SPI", vari1: "#e8eef5", vari2: "#8fa0b8", nimi: "Spirit of Hockey", o: 1, v: 0, h: 0, jv: 0, p: 1, oma: true },
       { sija: 11, lyhenne: "LEK", vari1: "#2b5cb8", vari2: "#0e1f44", nimi: "LeKi Ak", o: 1, v: 0, h: 1, jv: 0, p: 0, oma: false },
       { sija: 12, lyhenne: "KIS", vari1: "#2b5cb8", vari2: "#0e1f44", nimi: "Kisa-Eagles", o: 2, v: 0, h: 2, jv: 0, p: 0, oma: false },
-      { sija: 13, lyhenne: "JYS", vari1: "#2b5cb8", vari2: "#0e1f44", nimi: "Jyske", o: 3, v: 0, h: 3, jv: 0, p: 0, oma: false }
+      { sija: 13, lyhenne: "JYS", vari1: "#2b5cb8", vari2: "#0e1f44", nimi: "Jyske", o: 4, v: 0, h: 4, jv: 0, p: 0, oma: false }
     ]
   },
 
