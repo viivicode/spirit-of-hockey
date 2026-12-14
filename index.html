@@ -1382,6 +1382,13 @@ footer{
 /* ==== Tämä skripti täyttää sivun sisalto.js:n tiedoilla. Älä muokkaa tätä — muokkaa sisalto.js-tiedostoa. ==== */
 (function(){
   const S = SISALTO;
+  /* TUOREUSTARKISTUS, osa 1: sisalto talteen sellaisenaan ENNEN kuin
+     renderointi ehtii jarjestella listoja. Vain oikealla sivulla - editorin
+     esikatselu (about:srcdoc) syottaa sisallon itse. Ks. osa 2 lopussa. */
+  const tuoreusVertailu = (/^https?:$/.test(location.protocol)
+      && document.querySelector('script[src="sisalto.js"]'))
+    ? (() => { try { return JSON.stringify(SISALTO); } catch(e){ return null; } })()
+    : null;
   const $ = id => document.getElementById(id);
   /* Editorin esikatselu tunnistetaan itse (iframe on aina about:srcdoc),
      jottei kokosäädin riko vaikka selaimessa olisi vanha editori välimuistissa.
@@ -1705,8 +1712,13 @@ footer{
   {
     const po = S.pisteporssi || {};
     const porssiOsio = $('scoring-osio');
+    /* Listalla naytetaan VAIN oman joukkueen pelaajat (oma !== false).
+       Suodatus on sivupohjassa eika vain automaatissa, koska selaimen
+       valimuistissa voi olla vanha sisalto, jossa oli koko sarjan karki:
+       14.12.2026 muiden joukkueiden pelaajat nakyivat silloin Spiritin
+       vaakunalla. Kentan puuttuminen = oma pelaaja. */
     const kaikkiPorssi = (po.pelaajat || [])
-      .filter(x => x && String(x.nimi || '').trim());
+      .filter(x => x && String(x.nimi || '').trim() && x.oma !== false);
     if(porssiOsio){
       if(kaikkiPorssi.length){
         porssiOsio.style.display = '';
@@ -1745,13 +1757,10 @@ footer{
           const lk = (S.logo && S.logo.kuva) || 'spirit_of_hockey_logo.png';
           return '<span class="pkuva pkuva-vara"><img src="'+e(lk)+'" alt="" loading="lazy"></span>';
         };
-        /* Korostus on vertailua varten: kun listalla on vain omia pelaajia,
-           joka rivin korostaminen tekisi paneelista yhden sinisen seinan
-           eika erottaisi mitaan. Korostetaan siis vain jos listalla on myos
-           muiden joukkueiden pelaajia. */
-        const porssiSekalista = nakyvatPorssi.some(x => x.oma === false);
+        /* Riveja ei korosteta: kaikki ovat omia, ja joka rivin korostus
+           tekisi paneelista yhden sinisen seinan. */
         $('porssi-rivit').innerHTML = nakyvatPorssi.map((x, i) =>
-          '<tr'+(porssiSekalista && x.oma !== false ? ' class="me"' : '')+' data-indeksi="'+i+'">'+
+          '<tr data-indeksi="'+i+'">'+
             /* Sija koko sarjan pistepörssissä — se on listan pointti:
                lukija näkee heti missä oma pelaaja on sarjassa. */
             '<td class="c liiga">'+e(x.sarjasija == null ? (x.sija == null ? i + 1 : x.sija)
@@ -2578,6 +2587,42 @@ footer{
         }
       });
     }
+  }
+
+  /* TUOREUSTARKISTUS, osa 2.
+     Cloudflare antaa sisalto.js:lle 4 tunnin selainvalimuistin (vyohykkeen
+     asetus, jota repon kautta ei voi muuttaa), mutta index.html haetaan aina
+     tuoreena. Silloin uusi sivupohja ja vanha sisalto ehtivat olla eri
+     versioita - 14.12.2026 T-sarake naytti nollia ja pisteporssissa oli
+     muiden joukkueiden pelaajia, vaikka oikea sisalto oli jo julkaistu.
+     Sivu nayttaa ensin valimuistin sisallon (nopea) ja kysyy taustalla
+     palvelimelta onko tiedosto muuttunut. cache:'no-cache' on ehdollinen
+     pyynto: muuttumattomasta tulee 304 eika tiedostoa siirreta uudelleen.
+     Jos sisalto on muuttunut, sivu ladataan kerran uudelleen - selaimen
+     valimuistissa on silloin jo tuore kopio. sessionStorage rajaa latauksia.
+     HUOM: tama on tahallaan TAMAN skriptin sisalla eika omana <script>-
+     lohkonaan: editori poimii sivun viimeisen skriptin regexilla, ja toinen
+     lohko rikkoisi esikatselun. */
+  if(tuoreusVertailu && window.fetch){
+    fetch('sisalto.js', {cache: 'no-cache'})
+      .then(r => r.ok ? r.text() : null)
+      .then(t => {
+        if(!t) return;
+        let tuore;
+        try { tuore = JSON.stringify((new Function(t + '\n;return SISALTO;'))()); }
+        catch(e){ return; }
+        if(!tuore || tuore === tuoreusVertailu) return;
+        /* Enintaan kaksi uudelleenlatausta valilehtea kohden, vaikka
+           sisalto vaihtuisi jokaisella pyynnolla - silmukka ei ole mahdollinen. */
+        const avain = 'spirit-sisalto-lataukset';
+        try {
+          const kerrat = +sessionStorage.getItem(avain) || 0;
+          if(kerrat >= 2) return;
+          sessionStorage.setItem(avain, String(kerrat + 1));
+        } catch(e){ return; }
+        location.reload();
+      })
+      .catch(() => {});
   }
 })();
 </script>
