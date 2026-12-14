@@ -545,6 +545,12 @@ table.porssi th.jk, table.porssi td.jk{
 /* Sija koko sarjan pistepörssissä. Sarake on leveämpi kuin tavallinen
    lukusarake, koska otsikko on sana eikä kirjain. */
 table.porssi th.liiga, table.porssi td.liiga{width:62px}
+/* Maalivahtien valiotsikko: samaa tyylia kuin taulukon otsikkorivi,
+   mutta selvasti erottuva. */
+.porssi-vali{max-width:620px;margin:26px auto 2px;padding:0 6px;
+  font-family:'Saira Condensed',sans-serif;font-weight:800;font-size:16px;
+  letter-spacing:.14em;color:#fff;text-transform:uppercase}
+table.porssi.mv th.c:not(.liiga), table.porssi.mv td.c:not(.liiga){width:48px}
 table.porssi td.liiga{font-family:'Saira Condensed',sans-serif;font-weight:800;
   font-size:16px;color:var(--blue-bright)}
 table.porssi tr.me td.liiga{color:#fff}
@@ -552,10 +558,10 @@ table.porssi tr.me td.liiga{color:#fff}
    pelaaja on keskella ja ylakulmassa seuran vaakuna. Pelkka object-fit:cover
    nayttaisi koko leveyden (siis myos vaakunan), joten kuvaa suurennetaan
    kehyksen sisalla ja kohdistetaan kasvoihin. */
-table.porssi td.nimi{padding-top:7px;padding-bottom:7px}
-.pnimi{display:flex;align-items:center;gap:10px}
+table.porssi td.nimi{padding-top:6px;padding-bottom:6px}
+.pnimi{display:flex;align-items:center;gap:14px}
 .pnimi .pkuva{
-  width:38px;height:38px;border-radius:50%;overflow:hidden;flex:0 0 auto;
+  width:56px;height:56px;border-radius:50%;overflow:hidden;flex:0 0 auto;
   background:linear-gradient(180deg,#1b3a72,#0a1a3a);
   box-shadow:inset 0 1px 0 rgba(255,255,255,.3),0 2px 5px rgba(0,0,0,.5);
   display:block;
@@ -579,8 +585,9 @@ table.porssi tr.me td.jk{color:#cfe0f5}
   table.porssi td.nimi{font-size:12.5px}
   table.porssi th.liiga, table.porssi td.liiga{width:40px}
   table.porssi td.liiga{font-size:14px}
-  .pnimi{gap:7px}
-  .pnimi .pkuva{width:30px;height:30px}
+  .pnimi{gap:9px}
+  .pnimi .pkuva{width:42px;height:42px}
+  table.porssi.mv th, table.porssi.mv td{font-size:12px}
 }
 .videoalue{margin-bottom:34px}
 .videoalue .panel-head{padding:12px 9% 12px 26px}
@@ -1174,6 +1181,16 @@ footer{
             <th class="c gp">GP</th><th class="c">G</th><th class="c">A</th><th class="c">PTS</th></tr>
       </thead>
       <tbody id="porssi-rivit"></tbody>
+    </table>
+    <!-- Maalivahdit: oma taulukko, koska tilastot ovat eri (torjunnat, %).
+         Tyhja lista piilottaa otsikon ja taulukon. -->
+    <h4 class="porssi-vali" id="mv-otsikko" style="display:none"></h4>
+    <table class="stand porssi mv" id="mv-taulukko" style="display:none">
+      <thead>
+        <tr><th class="c liiga">LEAGUE</th><th>GOALIE</th>
+            <th class="c gp">GP</th><th class="c">SV</th><th class="c">GA</th><th class="c">SV%</th></tr>
+      </thead>
+      <tbody id="mv-rivit"></tbody>
     </table>
   </div>
 </section>
@@ -1772,6 +1789,27 @@ footer{
             '<td class="c">'+e(x.s == null ? '' : x.s)+'</td>'+
             '<td class="c">'+e(x.p == null ? '' : x.p)+'</td>'+
           '</tr>').join('');
+        /* Maalivahdit samalla kuvalogiikalla. Sarjasija = sija sarjan
+           maalivahtitilastossa (torjuntaprosentti). */
+        const mvt = $('mv-taulukko'), mvo = $('mv-otsikko');
+        const mvRivit = (po.maalivahdit || [])
+          .filter(x => x && String(x.nimi || '').trim() && x.oma !== false);
+        if(mvt && mvo){
+          if(mvRivit.length){
+            mvo.textContent = po.maalivahtiOtsikko || 'GOALTENDERS';
+            mvo.style.display = ''; mvt.style.display = '';
+            $('mv-rivit').innerHTML = mvRivit.map((x, i) =>
+              '<tr data-indeksi="'+i+'">'+
+                '<td class="c liiga">'+e(x.sarjasija == null ? i + 1 : x.sarjasija)+'</td>'+
+                '<td class="nimi"><span class="pnimi">'+porssiKuva(x.nimi)+
+                  '<span>'+e(x.nimi)+'</span></span></td>'+
+                '<td class="c gp">'+e(x.o == null ? '' : x.o)+'</td>'+
+                '<td class="c">'+e(x.torjunnat == null ? '' : x.torjunnat)+'</td>'+
+                '<td class="c">'+e(x.paastetyt == null ? '' : x.paastetyt)+'</td>'+
+                '<td class="c">'+e(x.prosentti == null ? '' : x.prosentti)+'</td>'+
+              '</tr>').join('');
+          } else { mvo.style.display = 'none'; mvt.style.display = 'none'; }
+        }
       } else porssiOsio.style.display = 'none';
     }
   }
