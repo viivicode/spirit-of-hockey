@@ -524,6 +524,34 @@ table.stand tr.me td{
 table.stand td .team{display:flex;align-items:center;gap:8px;text-transform:uppercase;font-family:'Saira Condensed',sans-serif;font-weight:700;letter-spacing:.03em;font-size:13.5px}
 
 /* ================= LATEST VIDEO ================= */
+/* PISTEPÖRSSI (SCORING LEADERS). Taulukko kayttaa sarjataulukon tyyleja
+   (table.stand), joten rivien ulkoasu pysyy samana ilman kopioitua CSS:aa.
+   Lisana vain pelaajan ja joukkueen sarakkeet seka kapean naytön saannot. */
+.porssialue{margin-bottom:34px}
+.porssialue .panel-head{padding:12px 9% 12px 26px}
+/* Taulukko keskitetaan ja sen leveys rajataan: koko sivun levyisella
+   rivilla pelaajan nimi venyi vasempaan reunaan ja luvut pakkautuivat
+   oikeaan, jolloin rivia joutui lukemaan kahdesta eri paasta. */
+table.porssi{max-width:720px;margin:0 auto}
+table.porssi th:first-child, table.porssi td:first-child{width:34px}
+table.porssi td.nimi{
+  font-family:'Saira Condensed',sans-serif;font-weight:700;font-size:14px;
+  letter-spacing:.03em;text-transform:uppercase;color:#fff;
+}
+table.porssi th.jk, table.porssi td.jk{
+  width:92px;font-size:12px;letter-spacing:.05em;color:var(--muted);
+  text-transform:uppercase;font-family:'Saira Condensed',sans-serif;font-weight:700;
+}
+/* Oma pelaaja korostuu samalla tavalla kuin oma joukkue sarjataulukossa. */
+table.porssi tr.me td.nimi{color:#fff}
+table.porssi tr.me td.jk{color:#cfe0f5}
+/* Kapealla naytolla GP putoaa pois ennen muita: pelaajan nimi, maalit,
+   syotot ja pisteet ovat se mita listasta luetaan. */
+@media (max-width:560px){
+  table.porssi th.gp, table.porssi td.gp{display:none}
+  table.porssi th.jk, table.porssi td.jk{width:64px;font-size:11px}
+  table.porssi td.nimi{font-size:12.5px}
+}
 .videoalue{margin-bottom:34px}
 .videoalue .panel-head{padding:12px 9% 12px 26px}
 .videowrap{display:grid;grid-template-columns:minmax(0,1.65fr) minmax(0,1fr);gap:26px;align-items:center}
@@ -1095,12 +1123,29 @@ footer{
     </div>
     <table class="stand">
       <thead>
-        <tr><th class="c">#</th><th>TEAM</th><th class="c">GP</th><th class="c">W</th><th class="c">L</th><th class="c">OTL</th><th class="c">PTS</th></tr>
+        <tr><th class="c">#</th><th>TEAM</th><th class="c">GP</th><th class="c">W</th><th class="c">T</th><th class="c">L</th><th class="c">PTS</th></tr>
       </thead>
       <tbody id="sarja-rivit"></tbody>
     </table>
   </div>
 
+</section>
+
+<!-- SCORING LEADERS (täytetään sisalto.js:stä; tyhjä lista piilottaa osion) -->
+<section class="wrap porssialue" id="scoring-osio" style="display:none">
+  <div class="panel metal" id="scoring">
+    <div class="panel-head">
+      <h3 id="porssi-otsikko"></h3>
+      <a id="porssi-linkki" href="#" target="_blank" rel="noopener"></a>
+    </div>
+    <table class="stand porssi">
+      <thead>
+        <tr><th class="c">#</th><th>PLAYER</th><th class="jk">TEAM</th>
+            <th class="c gp">GP</th><th class="c">G</th><th class="c">A</th><th class="c">PTS</th></tr>
+      </thead>
+      <tbody id="porssi-rivit"></tbody>
+    </table>
+  </div>
 </section>
 
 <!-- LATEST VIDEO (täytetään sisalto.js:stä) -->
@@ -1612,9 +1657,62 @@ footer{
     '<tr'+(j.oma?' class="me"':'')+'>'+
       '<td class="c">'+e(j.sija)+'</td>'+
       '<td><span class="team"'+(j.oma ? ' style="--lpk:'+logoKoko+'px"' : '')+'>'+sarjaBadge(j)+e(j.nimi)+'</span></td>'+
-      '<td class="c">'+e(j.o)+'</td><td class="c">'+e(j.v)+'</td><td class="c">'+e(j.h)+'</td>'+
-      '<td class="c">'+e(j.jv)+'</td><td class="c">'+e(j.p)+'</td>'+
+      /* Sarakkeet ovat GP W T L PTS. Jatkoaikatappio (j.jv) sailyy sisallossa,
+         mutta sita ei nayteta: U20 II-divisioonassa ei pelata jatkoaikaa,
+         ja tasapelit ovat se luku joka taulukosta puuttui. Vanhassa
+         sisallossa ei ole t-kenttaa, joten puuttuva arvo on 0. */
+      '<td class="c">'+e(j.o)+'</td><td class="c">'+e(j.v)+'</td>'+
+      '<td class="c">'+e(j.t == null ? 0 : j.t)+'</td>'+
+      '<td class="c">'+e(j.h)+'</td><td class="c">'+e(j.p)+'</td>'+
     '</tr>').join('');
+
+  /* PISTEPÖRSSI (SCORING LEADERS) — valinnainen osio.
+     Tyhjä pelaajalista piilottaa koko osion, samoin kuin uutisissa ja
+     videossa, jotta vanha sisältö ilman tätä osiota näyttää entiseltään.
+     Rivit tulevat tulospalvelusta automaattisesti (paivita_sarja.py).
+     Editorissa EI rajata listaa, jotta rivien data-indeksi vastaa sisällön
+     indeksejä — sama sääntö kuin pelaajakorteissa ja otteluohjelmassa. */
+  {
+    const po = S.pisteporssi || {};
+    const porssiOsio = $('scoring-osio');
+    const kaikkiPorssi = (po.pelaajat || [])
+      .filter(x => x && String(x.nimi || '').trim());
+    if(porssiOsio){
+      if(kaikkiPorssi.length){
+        porssiOsio.style.display = '';
+        $('porssi-otsikko').textContent = po.otsikko || 'SCORING LEADERS';
+        const pli = $('porssi-linkki');
+        if(pli){
+          if(String(po.linkkiTeksti || '').trim()){
+            pli.textContent = po.linkkiTeksti; pli.href = urli(po.linkki);
+            pli.style.display = '';
+          } else pli.style.display = 'none';
+        }
+        /* Oletus 10 riviä. Kentän puuttuminen tarkoittaa oletusta, ei
+           rajattomuutta; 0 = koko lista. */
+        const PORSSI_OLETUS = 10;
+        const porssiNayta = (() => {
+          const raaka = po.nayta;
+          if(raaka === undefined || raaka === null || String(raaka).trim() === '')
+            return PORSSI_OLETUS;
+          const v = parseInt(raaka, 10);
+          return isFinite(v) && v > 0 ? v : 0;
+        })();
+        const nakyvatPorssi = (!editorissa && porssiNayta > 0)
+          ? kaikkiPorssi.slice(0, porssiNayta) : kaikkiPorssi;
+        $('porssi-rivit').innerHTML = nakyvatPorssi.map((x, i) =>
+          '<tr'+(x.oma ? ' class="me"' : '')+' data-indeksi="'+i+'">'+
+            '<td class="c">'+e(x.sija == null ? i + 1 : x.sija)+'</td>'+
+            '<td class="nimi">'+e(x.nimi)+'</td>'+
+            '<td class="jk">'+e(x.joukkue || '')+'</td>'+
+            '<td class="c gp">'+e(x.o == null ? '' : x.o)+'</td>'+
+            '<td class="c">'+e(x.m == null ? '' : x.m)+'</td>'+
+            '<td class="c">'+e(x.s == null ? '' : x.s)+'</td>'+
+            '<td class="c">'+e(x.p == null ? '' : x.p)+'</td>'+
+          '</tr>').join('');
+      } else porssiOsio.style.display = 'none';
+    }
+  }
 
   /* NEWS — valinnainen osio. Tyhjä juttulista piilottaa koko osion.
      Jutun teksti kirjoitetaan editorissa tavallisena tekstinä:
