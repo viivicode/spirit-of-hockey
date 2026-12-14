@@ -150,34 +150,31 @@ const SISALTO = {
   // ---------- PISTEPÖRSSI ----------
   // Päivittyy automaattisesti tulospalvelusta (paivita_sarja.py).
   // o = ottelut, m = maalit, s = syötöt, p = pisteet.
-  // oma: true = Spiritin pelaaja, rivi korostetaan.
+  // sija = sija taman listan sisalla, sarjasija = sija KOKO SARJAN porssissa.
+  // Kuva haetaan pelaajakorteista nimen perusteella (ei kopioida tanne).
   // nayta = montako riviä sivulla näytetään (0 = kaikki).
   pisteporssi: {
     otsikko: "SCORING LEADERS",
     linkkiTeksti: "VIEW FULL STATS ›",
     linkki: "https://tulospalvelu.leijonat.fi/serie?season=2027&lid=154&lang=fi&ssid=5116",
-    nayta: 10,
+    nayta: 0,
     pelaajat: [
-      { sija: 1, nimi: "Leevi Kilpi", joukkue: "Spirit", o: 3, m: 9, s: 10, p: 19, oma: true },
-      { sija: 2, nimi: "Daniel Heikkilä", joukkue: "Uplakers", o: 5, m: 10, s: 7, p: 17, oma: false },
-      { sija: 3, nimi: "Jesse Räsänen", joukkue: "Rockets", o: 5, m: 3, s: 14, p: 17, oma: false },
-      { sija: 4, nimi: "Curtez Giroux", joukkue: "Spirit", o: 3, m: 8, s: 8, p: 16, oma: true },
-      { sija: 5, nimi: "Iiro Skaffari", joukkue: "Uplakers", o: 5, m: 3, s: 11, p: 14, oma: false },
-      { sija: 6, nimi: "Noah Setälä", joukkue: "Uplakers", o: 5, m: 7, s: 6, p: 13, oma: false },
-      { sija: 7, nimi: "Easton Lapham", joukkue: "Spirit", o: 3, m: 3, s: 9, p: 12, oma: true },
-      { sija: 8, nimi: "Joona Toivonen", joukkue: "RNK", o: 3, m: 7, s: 4, p: 11, oma: false },
-      { sija: 9, nimi: "Valtteri Ylösmäki", joukkue: "Rockets", o: 5, m: 7, s: 4, p: 11, oma: false },
-      { sija: 10, nimi: "Mico Heiskari", joukkue: "Uplakers", o: 4, m: 4, s: 7, p: 11, oma: false },
-      { sija: 11, nimi: "Dani Viherlaakso", joukkue: "Kiekko-Ahma", o: 3, m: 5, s: 5, p: 10, oma: false },
-      { sija: 12, nimi: "Nuutti Annunen", joukkue: "TuTo Ak", o: 5, m: 3, s: 7, p: 10, oma: false },
-      { sija: 13, nimi: "Jesse Jullenmaa", joukkue: "KuKi", o: 3, m: 4, s: 5, p: 9, oma: false },
-      { sija: 14, nimi: "Oskari Virtanen", joukkue: "Rockets", o: 5, m: 4, s: 5, p: 9, oma: false },
-      { sija: 15, nimi: "Rasmus Kukko", joukkue: "TuTo Ak", o: 5, m: 3, s: 6, p: 9, oma: false },
-      { sija: 16, nimi: "Roni Valentin", joukkue: "Uplakers", o: 5, m: 1, s: 8, p: 9, oma: false },
-      { sija: 17, nimi: "Teemu Mäkinen", joukkue: "Kisa-Eagles", o: 3, m: 5, s: 3, p: 8, oma: false },
-      { sija: 18, nimi: "Miska Jokinen", joukkue: "Uplakers", o: 5, m: 4, s: 4, p: 8, oma: false },
-      { sija: 19, nimi: "Huugo Puntila", joukkue: "Kiekko-Ahma", o: 4, m: 3, s: 5, p: 8, oma: false },
-      { sija: 20, nimi: "Jami Mäkisalo", joukkue: "KuKi", o: 2, m: 2, s: 6, p: 8, oma: false }
+      { sija: 1, sarjasija: 1, nimi: "Leevi Kilpi", joukkue: "Spirit", o: 3, m: 9, s: 10, p: 19, oma: true },
+      { sija: 2, sarjasija: 4, nimi: "Curtez Giroux", joukkue: "Spirit", o: 3, m: 8, s: 8, p: 16, oma: true },
+      { sija: 3, sarjasija: 7, nimi: "Easton Lapham", joukkue: "Spirit", o: 3, m: 3, s: 9, p: 12, oma: true },
+      { sija: 4, sarjasija: 22, nimi: "Endika Fernandez", joukkue: "Spirit", o: 3, m: 5, s: 2, p: 7, oma: true },
+      { sija: 5, sarjasija: 73, nimi: "Pablo Puertas", joukkue: "Spirit", o: 3, m: 1, s: 3, p: 4, oma: true },
+      { sija: 6, sarjasija: 86, nimi: "Matias Perez Pastorino", joukkue: "Spirit", o: 3, m: 1, s: 2, p: 3, oma: true },
+      { sija: 7, sarjasija: 100, nimi: "Vladimir Telli", joukkue: "Spirit", o: 3, m: 0, s: 3, p: 3, oma: true },
+      { sija: 8, sarjasija: 129, nimi: "Nathan McKenzie", joukkue: "Spirit", o: 3, m: 0, s: 2, p: 2, oma: true },
+      { sija: 9, sarjasija: 173, nimi: "Elias Lauren", joukkue: "Spirit", o: 2, m: 0, s: 1, p: 1, oma: true },
+      { sija: 10, sarjasija: 175, nimi: "Zachary Plys", joukkue: "Spirit", o: 2, m: 0, s: 1, p: 1, oma: true },
+      { sija: 11, sarjasija: 184, nimi: "Jeemil Varvikko", joukkue: "Spirit", o: 3, m: 0, s: 1, p: 1, oma: true },
+      { sija: 12, sarjasija: 243, nimi: "Miska Podschivalow", joukkue: "Spirit", o: 2, m: 0, s: 0, p: 0, oma: true },
+      { sija: 13, sarjasija: 245, nimi: "Nikita Fiodorov", joukkue: "Spirit", o: 2, m: 0, s: 0, p: 0, oma: true },
+      { sija: 14, sarjasija: 269, nimi: "Bryan Bruno", joukkue: "Spirit", o: 3, m: 0, s: 0, p: 0, oma: true },
+      { sija: 15, sarjasija: 271, nimi: "Lucius Jackson", joukkue: "Spirit", o: 3, m: 0, s: 0, p: 0, oma: true },
+      { sija: 16, sarjasija: 272, nimi: "Johntay Giroux", joukkue: "Spirit", o: 3, m: 0, s: 0, p: 0, oma: true }
     ]
   },
 
