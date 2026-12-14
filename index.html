@@ -532,7 +532,7 @@ table.stand td .team{display:flex;align-items:center;gap:8px;text-transform:uppe
 /* Taulukko keskitetaan ja sen leveys rajataan: koko sivun levyisella
    rivilla pelaajan nimi venyi vasempaan reunaan ja luvut pakkautuivat
    oikeaan, jolloin rivia joutui lukemaan kahdesta eri paasta. */
-table.porssi{max-width:720px;margin:0 auto}
+table.porssi{max-width:620px;margin:0 auto}
 table.porssi th:first-child, table.porssi td:first-child{width:34px}
 table.porssi td.nimi{
   font-family:'Saira Condensed',sans-serif;font-weight:700;font-size:14px;
@@ -542,6 +542,32 @@ table.porssi th.jk, table.porssi td.jk{
   width:92px;font-size:12px;letter-spacing:.05em;color:var(--muted);
   text-transform:uppercase;font-family:'Saira Condensed',sans-serif;font-weight:700;
 }
+/* Sija koko sarjan pistepörssissä. Sarake on leveämpi kuin tavallinen
+   lukusarake, koska otsikko on sana eikä kirjain. */
+table.porssi th.liiga, table.porssi td.liiga{width:62px}
+table.porssi td.liiga{font-family:'Saira Condensed',sans-serif;font-weight:800;
+  font-size:16px;color:var(--blue-bright)}
+table.porssi tr.me td.liiga{color:#fff}
+/* Pelaajan kuva. Kuvat ovat pelaajakorttien 480×600 studiokuvia, joissa
+   pelaaja on keskella ja ylakulmassa seuran vaakuna. Pelkka object-fit:cover
+   nayttaisi koko leveyden (siis myos vaakunan), joten kuvaa suurennetaan
+   kehyksen sisalla ja kohdistetaan kasvoihin. */
+table.porssi td.nimi{padding-top:7px;padding-bottom:7px}
+.pnimi{display:flex;align-items:center;gap:10px}
+.pnimi .pkuva{
+  width:38px;height:38px;border-radius:50%;overflow:hidden;flex:0 0 auto;
+  background:linear-gradient(180deg,#1b3a72,#0a1a3a);
+  box-shadow:inset 0 1px 0 rgba(255,255,255,.3),0 2px 5px rgba(0,0,0,.5);
+  display:block;
+}
+.pnimi .pkuva img{
+  width:100%;height:100%;object-fit:cover;object-position:50% 12%;display:block;
+}
+/* Vaakuna ei ole muotokuva: se naytetaan kokonaan, ilman suurennusta ja
+   ilman pyoreaa kehysta. */
+.pnimi .pkuva-vara{background:none;box-shadow:none;overflow:visible;
+  filter:drop-shadow(0 2px 5px rgba(0,0,0,.55))}
+.pnimi .pkuva-vara img{object-fit:contain;object-position:50% 50%;transform:none}
 /* Oma pelaaja korostuu samalla tavalla kuin oma joukkue sarjataulukossa. */
 table.porssi tr.me td.nimi{color:#fff}
 table.porssi tr.me td.jk{color:#cfe0f5}
@@ -551,6 +577,10 @@ table.porssi tr.me td.jk{color:#cfe0f5}
   table.porssi th.gp, table.porssi td.gp{display:none}
   table.porssi th.jk, table.porssi td.jk{width:64px;font-size:11px}
   table.porssi td.nimi{font-size:12.5px}
+  table.porssi th.liiga, table.porssi td.liiga{width:40px}
+  table.porssi td.liiga{font-size:14px}
+  .pnimi{gap:7px}
+  .pnimi .pkuva{width:30px;height:30px}
 }
 .videoalue{margin-bottom:34px}
 .videoalue .panel-head{padding:12px 9% 12px 26px}
@@ -1140,7 +1170,7 @@ footer{
     </div>
     <table class="stand porssi">
       <thead>
-        <tr><th class="c">#</th><th>PLAYER</th><th class="jk">TEAM</th>
+        <tr><th class="c liiga">LEAGUE</th><th>PLAYER</th>
             <th class="c gp">GP</th><th class="c">G</th><th class="c">A</th><th class="c">PTS</th></tr>
       </thead>
       <tbody id="porssi-rivit"></tbody>
@@ -1700,11 +1730,34 @@ footer{
         })();
         const nakyvatPorssi = (!editorissa && porssiNayta > 0)
           ? kaikkiPorssi.slice(0, porssiNayta) : kaikkiPorssi;
+        /* Kuva haetaan pelaajakorteista nimen perusteella — kuvia EI
+           kopioida porssiin, jolloin sama kuva on sisallossa vain kerran
+           (sama periaate kuin sarjataulukon logoissa). Kortittomalle
+           pelaajalle piirretaan Spiritin vaakuna. */
+        const porssiKuvat = {};
+        ((S.pelaajat && S.pelaajat.lista) || []).forEach(pl => {
+          const n = String(pl && pl.nimi || '').trim().toLowerCase();
+          if(n && pl.kuva) porssiKuvat[n] = pl.kuva;
+        });
+        const porssiKuva = nimi => {
+          const k = porssiKuvat[String(nimi || '').trim().toLowerCase()];
+          if(k) return '<span class="pkuva"><img src="'+e(k)+'" alt="" loading="lazy"></span>';
+          const lk = (S.logo && S.logo.kuva) || 'spirit_of_hockey_logo.png';
+          return '<span class="pkuva pkuva-vara"><img src="'+e(lk)+'" alt="" loading="lazy"></span>';
+        };
+        /* Korostus on vertailua varten: kun listalla on vain omia pelaajia,
+           joka rivin korostaminen tekisi paneelista yhden sinisen seinan
+           eika erottaisi mitaan. Korostetaan siis vain jos listalla on myos
+           muiden joukkueiden pelaajia. */
+        const porssiSekalista = nakyvatPorssi.some(x => x.oma === false);
         $('porssi-rivit').innerHTML = nakyvatPorssi.map((x, i) =>
-          '<tr'+(x.oma ? ' class="me"' : '')+' data-indeksi="'+i+'">'+
-            '<td class="c">'+e(x.sija == null ? i + 1 : x.sija)+'</td>'+
-            '<td class="nimi">'+e(x.nimi)+'</td>'+
-            '<td class="jk">'+e(x.joukkue || '')+'</td>'+
+          '<tr'+(porssiSekalista && x.oma !== false ? ' class="me"' : '')+' data-indeksi="'+i+'">'+
+            /* Sija koko sarjan pistepörssissä — se on listan pointti:
+               lukija näkee heti missä oma pelaaja on sarjassa. */
+            '<td class="c liiga">'+e(x.sarjasija == null ? (x.sija == null ? i + 1 : x.sija)
+                                     : x.sarjasija)+'</td>'+
+            '<td class="nimi"><span class="pnimi">'+porssiKuva(x.nimi)+
+              '<span>'+e(x.nimi)+'</span></span></td>'+
             '<td class="c gp">'+e(x.o == null ? '' : x.o)+'</td>'+
             '<td class="c">'+e(x.m == null ? '' : x.m)+'</td>'+
             '<td class="c">'+e(x.s == null ? '' : x.s)+'</td>'+
