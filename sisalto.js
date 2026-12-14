@@ -175,6 +175,13 @@ const SISALTO = {
       { sija: 14, sarjasija: 269, nimi: "Bryan Bruno", joukkue: "Spirit", o: 3, m: 0, s: 0, p: 0, oma: true },
       { sija: 15, sarjasija: 271, nimi: "Lucius Jackson", joukkue: "Spirit", o: 3, m: 0, s: 0, p: 0, oma: true },
       { sija: 16, sarjasija: 272, nimi: "Johntay Giroux", joukkue: "Spirit", o: 3, m: 0, s: 0, p: 0, oma: true }
+    ],
+    // Maalivahdit: sarjasija = sija sarjan maalivahtitilastossa (torjunta-%).
+    // o = pelatut ottelut, prosentti = torjuntaprosentti.
+    maalivahtiOtsikko: "GOALTENDERS",
+    maalivahdit: [
+      { sija: 1, sarjasija: 1, nimi: "Elias Lauren", o: 1, torjunnat: 45, paastetyt: 4, prosentti: "91.8", nollapelit: 0 },
+      { sija: 2, sarjasija: 3, nimi: "Miska Podschivalow", o: 2, torjunnat: 109, paastetyt: 12, prosentti: "90.1", nollapelit: 0 }
     ]
   },
 
