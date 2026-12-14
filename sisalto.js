@@ -131,19 +131,53 @@ const SISALTO = {
     linkki: "#standings",
     logoKoko: 100,  // oman rivin logopallukan koko pikseleinä (20–120)
     joukkueet: [
-      { sija: 1, lyhenne: "UPL", vari1: "#2b5cb8", vari2: "#0e1f44", nimi: "Uplakers", o: 5, v: 4, h: 1, jv: 0, p: 8, oma: false },
-      { sija: 2, lyhenne: "ROC", vari1: "#e8791f", vari2: "#2a1405", nimi: "Rockets", o: 5, v: 3, h: 1, jv: 0, p: 7, oma: false },
-      { sija: 3, lyhenne: "KIE", vari1: "#2b5cb8", vari2: "#0e1f44", nimi: "Kiekko-Ahma", o: 4, v: 3, h: 1, jv: 0, p: 6, oma: false },
-      { sija: 4, lyhenne: "VG", vari1: "#f2c200", vari2: "#4a3a00", nimi: "VG-62", o: 4, v: 3, h: 1, jv: 0, p: 6, oma: false },
-      { sija: 5, lyhenne: "SPI", vari1: "#e8eef5", vari2: "#8fa0b8", nimi: "Spirit of Hockey", o: 3, v: 2, h: 0, jv: 0, p: 5, oma: true },
-      { sija: 6, lyhenne: "LÄK", vari1: "#d0202e", vari2: "#4a0a10", nimi: "LäKi", o: 4, v: 2, h: 1, jv: 0, p: 5, oma: false },
-      { sija: 7, lyhenne: "KUK", vari1: "#e8791f", vari2: "#2a1405", nimi: "KuKi", o: 3, v: 1, h: 1, jv: 0, p: 3, oma: false },
-      { sija: 8, lyhenne: "KIS", vari1: "#2b5cb8", vari2: "#0e1f44", nimi: "Kisa-Eagles", o: 3, v: 1, h: 2, jv: 0, p: 2, oma: false },
-      { sija: 9, lyhenne: "RNK", vari1: "#f0c419", vari2: "#4a3c05", nimi: "RNK", o: 3, v: 1, h: 2, jv: 0, p: 2, oma: false },
-      { sija: 10, lyhenne: "TUT", vari1: "#d0202e", vari2: "#4a0a10", nimi: "TuTo Ak", o: 5, v: 1, h: 4, jv: 0, p: 2, oma: false },
-      { sija: 11, lyhenne: "TAP", vari1: "#2b5cb8", vari2: "#0e1f44", nimi: "Tappara Akatemia", o: 4, v: 1, h: 3, jv: 0, p: 2, oma: false },
-      { sija: 12, lyhenne: "JYS", vari1: "#2b5cb8", vari2: "#0e1f44", nimi: "Jyske", o: 5, v: 1, h: 4, jv: 0, p: 2, oma: false },
-      { sija: 13, lyhenne: "LEK", vari1: "#2b5cb8", vari2: "#0e1f44", nimi: "LeKi Ak", o: 2, v: 0, h: 2, jv: 0, p: 0, oma: false }
+      { sija: 1, lyhenne: "UPL", vari1: "#2b5cb8", vari2: "#0e1f44", nimi: "Uplakers", o: 5, v: 4, t: 0, h: 1, jv: 0, p: 8, oma: false },
+      { sija: 2, lyhenne: "ROC", vari1: "#e8791f", vari2: "#2a1405", nimi: "Rockets", o: 5, v: 3, t: 1, h: 1, jv: 0, p: 7, oma: false },
+      { sija: 3, lyhenne: "KIE", vari1: "#2b5cb8", vari2: "#0e1f44", nimi: "Kiekko-Ahma", o: 4, v: 3, t: 0, h: 1, jv: 0, p: 6, oma: false },
+      { sija: 4, lyhenne: "VG", vari1: "#f2c200", vari2: "#4a3a00", nimi: "VG-62", o: 4, v: 3, t: 0, h: 1, jv: 0, p: 6, oma: false },
+      { sija: 5, lyhenne: "SPI", vari1: "#e8eef5", vari2: "#8fa0b8", nimi: "Spirit of Hockey", o: 3, v: 2, t: 1, h: 0, jv: 0, p: 5, oma: true },
+      { sija: 6, lyhenne: "LÄK", vari1: "#d0202e", vari2: "#4a0a10", nimi: "LäKi", o: 4, v: 2, t: 1, h: 1, jv: 0, p: 5, oma: false },
+      { sija: 7, lyhenne: "KUK", vari1: "#e8791f", vari2: "#2a1405", nimi: "KuKi", o: 3, v: 1, t: 1, h: 1, jv: 0, p: 3, oma: false },
+      { sija: 8, lyhenne: "KIS", vari1: "#2b5cb8", vari2: "#0e1f44", nimi: "Kisa-Eagles", o: 3, v: 1, t: 0, h: 2, jv: 0, p: 2, oma: false },
+      { sija: 9, lyhenne: "RNK", vari1: "#f0c419", vari2: "#4a3c05", nimi: "RNK", o: 3, v: 1, t: 0, h: 2, jv: 0, p: 2, oma: false },
+      { sija: 10, lyhenne: "TUT", vari1: "#d0202e", vari2: "#4a0a10", nimi: "TuTo Ak", o: 5, v: 1, t: 0, h: 4, jv: 0, p: 2, oma: false },
+      { sija: 11, lyhenne: "TAP", vari1: "#2b5cb8", vari2: "#0e1f44", nimi: "Tappara Akatemia", o: 4, v: 1, t: 0, h: 3, jv: 0, p: 2, oma: false },
+      { sija: 12, lyhenne: "JYS", vari1: "#2b5cb8", vari2: "#0e1f44", nimi: "Jyske", o: 5, v: 1, t: 0, h: 4, jv: 0, p: 2, oma: false },
+      { sija: 13, lyhenne: "LEK", vari1: "#2b5cb8", vari2: "#0e1f44", nimi: "LeKi Ak", o: 2, v: 0, t: 0, h: 2, jv: 0, p: 0, oma: false }
+    ]
+  },
+
+  // ---------- PISTEPÖRSSI ----------
+  // Päivittyy automaattisesti tulospalvelusta (paivita_sarja.py).
+  // o = ottelut, m = maalit, s = syötöt, p = pisteet.
+  // oma: true = Spiritin pelaaja, rivi korostetaan.
+  // nayta = montako riviä sivulla näytetään (0 = kaikki).
+  pisteporssi: {
+    otsikko: "SCORING LEADERS",
+    linkkiTeksti: "VIEW FULL STATS ›",
+    linkki: "https://tulospalvelu.leijonat.fi/serie?season=2027&lid=154&lang=fi&ssid=5116",
+    nayta: 10,
+    pelaajat: [
+      { sija: 1, nimi: "Leevi Kilpi", joukkue: "Spirit", o: 3, m: 9, s: 10, p: 19, oma: true },
+      { sija: 2, nimi: "Daniel Heikkilä", joukkue: "Uplakers", o: 5, m: 10, s: 7, p: 17, oma: false },
+      { sija: 3, nimi: "Jesse Räsänen", joukkue: "Rockets", o: 5, m: 3, s: 14, p: 17, oma: false },
+      { sija: 4, nimi: "Curtez Giroux", joukkue: "Spirit", o: 3, m: 8, s: 8, p: 16, oma: true },
+      { sija: 5, nimi: "Iiro Skaffari", joukkue: "Uplakers", o: 5, m: 3, s: 11, p: 14, oma: false },
+      { sija: 6, nimi: "Noah Setälä", joukkue: "Uplakers", o: 5, m: 7, s: 6, p: 13, oma: false },
+      { sija: 7, nimi: "Easton Lapham", joukkue: "Spirit", o: 3, m: 3, s: 9, p: 12, oma: true },
+      { sija: 8, nimi: "Joona Toivonen", joukkue: "RNK", o: 3, m: 7, s: 4, p: 11, oma: false },
+      { sija: 9, nimi: "Valtteri Ylösmäki", joukkue: "Rockets", o: 5, m: 7, s: 4, p: 11, oma: false },
+      { sija: 10, nimi: "Mico Heiskari", joukkue: "Uplakers", o: 4, m: 4, s: 7, p: 11, oma: false },
+      { sija: 11, nimi: "Dani Viherlaakso", joukkue: "Kiekko-Ahma", o: 3, m: 5, s: 5, p: 10, oma: false },
+      { sija: 12, nimi: "Nuutti Annunen", joukkue: "TuTo Ak", o: 5, m: 3, s: 7, p: 10, oma: false },
+      { sija: 13, nimi: "Jesse Jullenmaa", joukkue: "KuKi", o: 3, m: 4, s: 5, p: 9, oma: false },
+      { sija: 14, nimi: "Oskari Virtanen", joukkue: "Rockets", o: 5, m: 4, s: 5, p: 9, oma: false },
+      { sija: 15, nimi: "Rasmus Kukko", joukkue: "TuTo Ak", o: 5, m: 3, s: 6, p: 9, oma: false },
+      { sija: 16, nimi: "Roni Valentin", joukkue: "Uplakers", o: 5, m: 1, s: 8, p: 9, oma: false },
+      { sija: 17, nimi: "Teemu Mäkinen", joukkue: "Kisa-Eagles", o: 3, m: 5, s: 3, p: 8, oma: false },
+      { sija: 18, nimi: "Miska Jokinen", joukkue: "Uplakers", o: 5, m: 4, s: 4, p: 8, oma: false },
+      { sija: 19, nimi: "Huugo Puntila", joukkue: "Kiekko-Ahma", o: 4, m: 3, s: 5, p: 8, oma: false },
+      { sija: 20, nimi: "Jami Mäkisalo", joukkue: "KuKi", o: 2, m: 2, s: 6, p: 8, oma: false }
     ]
   },
 
