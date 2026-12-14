@@ -1,0 +1,20 @@
+# Cloudflare Pages: otsakkeet polkukohtaisesti.
+#
+# sisalto.js on sivun KOKO sisältö, ja se vaihtuu useita kertoja päivässä
+# (editori + automaattiajo klo 8 ja 23). Oletusotsake oli max-age=14400,
+# eli selain käytti enintään 4 tuntia vanhaa kopiota. Koska index.html
+# haetaan aina tuoreena, sivupohja ja sisältö ehtivät olla eri versioita:
+# 14.12.2026 uusi T-sarake näytti nollia ja uusi pistepörssi ei näkynyt
+# lainkaan, vaikka molemmat olivat jo julkaistuina.
+#
+# max-age=0 + must-revalidate EI tarkoita uudelleenlatausta joka kerta:
+# selain kysyy ETagilla onko muuttunut ja saa muuttumattomasta 304:n
+# (muutama sata tavua). Tiedosto itse siirtyy vain kun se on oikeasti
+# muuttunut.
+/sisalto.js
+  Cache-Control: public, max-age=0, must-revalidate
+
+# Sama koskee jaettavaa esitettä: sitä päivitetään harvoin mutta kun
+# päivitetään, vanha versio ei saa jäädä roikkumaan selaimiin.
+/liam-gotimer-english-commentary.pdf
+  Cache-Control: public, max-age=300, must-revalidate
