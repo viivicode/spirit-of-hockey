@@ -33,7 +33,7 @@ const SISALTO = {
   infopalkki: {
     seuraavaPeli: { otsikko: "NEXT GAME", rivi1: "vs. GrIFK", rivi2: "AUG 15, 2026 • 18:30 EEST", rivi3: "KAUNIAINEN",
                     mainosTeksti: "WATCH GAMES LIVE ON LEIJONAT.TV — 15,99 €/MONTH", mainosLinkki: "https://www.leijonat.tv" },
-    viimeisinTulos: { otsikko: "LATEST RESULT", rivi1: "W 7–6 vs. S-Kiekko U20", rivi2: "AUG 22, 2026", rivi3: "SEINÄJOKI" },
+    viimeisinTulos: { otsikko: "LATEST RESULT", rivi1: "W 10–5 vs. LeKi Ak", rivi2: "DEC 13, 2026", rivi3: "SOMERO" },
     kansainvalisetPelaajat: { otsikko: "INTERNATIONAL PLAYERS", iso_numero: "", alateksti: "FROM 6 COUNTRIES" },
     treenit: { otsikko: "ELITE TRAINING", rivi1: "HIGH PERFORMANCE COACHING", rivi2: "WORLD-CLASS FACILITIES", rivi3: "ACADEMIC SUPPORT" }
   },
@@ -251,6 +251,10 @@ const SISALTO = {
     lueTeksti: "READ THE STORY ›",
     maara: 3,
     jutut: [
+      { pvm: "DEC 13, 2026", otsikko: "Kilpi Scores Five as Spirit Beats LeKi 10–5",
+        ingressi: "Leevi Kilpi had five goals and three assists, Curtez Giroux added a hat trick, and Spirit finished a weekend of 21 goals in two wins.",
+        kuva: "",
+        teksti: "Spirit of Hockey closed a perfect weekend in Somero on Sunday, beating LeKi Ak 10–5 one day after an 11–7 road win over league leaders Uplakers. Two games, two wins, 21 goals.\n\n## A first-period hat trick\n\nLeKi opened the scoring at 6:04, but Leevi Kilpi needed only 30 seconds to answer. He added a power-play goal at 9:49 and another at 16:24 — a hat trick inside the first period and a 3–1 Spirit lead.\n\nLeKi came back. A five-on-three goal late in the first and an equaliser early in the second made it 3–3, and for a while the game could have gone either way.\n\n## Eight seconds\n\nThen came the turning point. At 35:28 Curtez Giroux put Spirit back in front — and eight seconds later he scored again. Kilpi made it 6–3 before the second intermission, set up by Giroux and Nathan McKenzie.\n\n## Pulling away\n\nEndika Fernandez scored on the power play eight minutes into the third period, and at exactly 50:00 Giroux completed his hat trick. Kilpi's fifth goal of the night came at 55:14, and Fernandez added his second at 56:35 from a Matias Perez Pastorino pass.\n\n## Podschivalow: 50 saves\n\nThe scoreboard does not tell the whole story. LeKi outshot Spirit 55–39, and Miska Podschivalow stopped 50 of those shots. When the game was tied in the second period, he was the reason it stayed that way.\n\n## Spirit scoring\n\n- Leevi Kilpi — 5+3\n- Curtez Giroux — 3+4\n- Endika Fernandez — 2+0\n- Easton Lapham — 0+3\n- Nathan McKenzie — 0+2\n- Jeemil Varvikko, Vladimir Telli and Matias Perez Pastorino — 0+1\n- Miska Podschivalow — 50 saves (90.9%)\n\n## Final score\n\n- Spirit of Hockey U20 10 — LeKi Ak 5 (3–2, 3–1, 4–2)\n\nAfter the weekend Kilpi leads the scoring race in Spirit's U20 II-divisioona group with 19 points in three games, with Giroux fourth (16) and Easton Lapham seventh (12). Spirit's next game is on January 9 against KuKi in Harjavalta." },
       { pvm: "AUG 22, 2026", otsikko: "Spirit Makes a Statement in Seinäjoki",
         ingressi: "7–6 thriller against S-Kiekko U20 decided with just 21 seconds remaining.",
         kuva: "",
