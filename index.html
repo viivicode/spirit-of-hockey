@@ -826,6 +826,50 @@ table.porssi tr.me td.jk{color:#cfe0f5}
 }
 
 /* ================= PELAAJIEN PUOLI ================= */
+/* VALMENTAJAT (COACHING STAFF). Yhteiskuva ja sen alla henkilökortit.
+   Kortit ovat pelaajakorttien näköiset mutta omilla luokilla (.vcard), jottei
+   pelaajakorttien klikkaus- ja rajauslogiikka koske niihin. */
+.valmentaja-alue{margin-bottom:34px}
+.valmentaja-alue .panel-head{padding:12px 9% 12px var(--vots,90px)}
+.valm-ryhma{margin:6px auto 22px;max-width:980px}
+.valm-ryhma img{width:100%;aspect-ratio:16/9;object-fit:cover;display:block;border-radius:14px;
+  border:1.5px solid rgba(159,176,197,.55);box-shadow:0 10px 26px rgba(0,0,0,.55)}
+.valm-ryhma figcaption{margin-top:10px;text-align:center;font-size:12.5px;font-weight:600;
+  letter-spacing:.05em;color:var(--muted)}
+/* Flex eika grid: kapealla naytolla kahden sarakkeen alle jaava kortti
+   keskitetaan, eika se jaa yksin vasempaan reunaan. */
+.valm-kortit{display:flex;flex-wrap:wrap;gap:16px;justify-content:center}
+.valm-kortit .vcard{width:220px}
+.vcard{
+  border:1.5px solid transparent;border-radius:14px;overflow:hidden;position:relative;
+  background:
+    linear-gradient(180deg,#0f2148,#081226) padding-box,
+    linear-gradient(160deg,#9fb0c5,#3a4a63,#c6d1de) border-box;
+  box-shadow:0 8px 20px rgba(0,0,0,.5);
+}
+.vcard .vkuva{width:100%;aspect-ratio:4/5;object-fit:cover;object-position:50% 20%;display:block;
+  background:radial-gradient(circle at 50% 20%,#1b3a72,#0a1a3a 70%)}
+.vcard .vinfo{padding:11px 8px 13px;text-align:center;
+  background:linear-gradient(180deg,rgba(10,24,52,.6),rgba(6,12,26,.9))}
+.vcard .vnimi{font-family:'Saira Condensed',sans-serif;font-weight:800;font-size:15px;color:#fff;
+  text-transform:uppercase;line-height:1.15}
+.vcard .vrooli{margin-top:4px;font-size:11.5px;font-weight:700;letter-spacing:.06em;
+  color:var(--blue-bright);text-transform:uppercase}
+/* Kausimerkki (esim. 2027–28) kortin kulmassa: kertoo että rooli alkaa vasta
+   ensi kaudella - nyt molemmat ovat vielä joukkueen pelaajia. */
+.vcard .vkausi{position:absolute;top:10px;right:10px;z-index:2;padding:3px 8px;border-radius:999px;
+  font-family:'Saira Condensed',sans-serif;font-weight:800;font-size:12px;letter-spacing:.06em;color:#fff;
+  background:rgba(6,14,32,.78);border:1px solid rgba(159,176,197,.6)}
+@media (max-width:760px){
+  .valmentaja-alue .panel-head{padding:12px 9% 12px 22px}
+  .valm-kortit{gap:10px}
+  .valm-kortit .vcard{width:calc((100% - 20px) / 3)}
+  .vcard .vnimi{font-size:13px}
+  .vcard .vrooli{font-size:10px}
+}
+@media (max-width:480px){
+  .valm-kortit .vcard{width:calc((100% - 10px) / 2)}
+}
 .pelaajaalue{margin-bottom:34px}
 .pelaajaalue .panel-head{padding:12px 9% 12px var(--pots,90px)}
 .pa-seloste{color:var(--muted);font-size:14.5px;line-height:1.6;margin:6px 0 16px;max-width:720px}
@@ -1300,6 +1344,21 @@ footer{
     </form>
     <p class="pa-virhe" id="pa-virhe"></p>
     <div class="pa-videot" id="pa-videot" style="display:none"></div>
+  </div>
+</section>
+
+<!-- COACHING STAFF (täytetään sisalto.js:stä; tyhjä lista piilottaa osion).
+     Ennen CONTACT-osiota Jannen pyynnöstä 22.12.2026. -->
+<section class="wrap valmentaja-alue" id="coaches" style="display:none">
+  <div class="panel metal">
+    <div class="panel-head">
+      <h3 id="valm-otsikko"></h3>
+    </div>
+    <figure class="valm-ryhma" id="valm-ryhma" style="display:none">
+      <img id="valm-ryhmakuva" alt="" loading="lazy">
+      <figcaption id="valm-kuvateksti"></figcaption>
+    </figure>
+    <div class="valm-kortit" id="valm-kortit"></div>
   </div>
 </section>
 
@@ -1814,7 +1873,41 @@ footer{
     }
   }
 
-  /* NEWS — valinnainen osio. Tyhjä juttulista piilottaa koko osion.
+  /* VALMENTAJAT (COACHING STAFF) — valinnainen osio. Tyhjä lista piilottaa
+     osion. Kuvat voivat olla tiedostonimiä (repossa) tai data-URLeja
+     (editorissa ladatut). Editorissa listaa ei suodateta (data-indeksi). */
+  {
+    const vOsio = $('coaches');
+    const va = S.valmentajat || {};
+    const vLista = (va.lista || []).filter(x => x && String(x.nimi || '').trim());
+    if(vOsio){
+      if(vLista.length){
+        vOsio.style.display = '';
+        vOsio.style.setProperty('--vots', Math.max(0, Math.min(400, +(va.otsikkoSiirto) || 90)) + 'px');
+        $('valm-otsikko').textContent = va.otsikko || 'COACHING STAFF';
+        const ryhma = $('valm-ryhma');
+        if(String(va.ryhmakuva || '').trim()){
+          ryhma.style.display = '';
+          $('valm-ryhmakuva').src = va.ryhmakuva;
+          $('valm-ryhmakuva').alt = va.kuvateksti || va.otsikko || '';
+          const kt = $('valm-kuvateksti');
+          kt.textContent = va.kuvateksti || '';
+          kt.style.display = String(va.kuvateksti || '').trim() ? '' : 'none';
+        } else ryhma.style.display = 'none';
+        $('valm-kortit').innerHTML = vLista.map((x, i) =>
+          '<div class="vcard" data-indeksi="'+i+'">'+
+            (String(x.kausi || '').trim() ? '<span class="vkausi">'+e(x.kausi)+'</span>' : '')+
+            (x.kuva ? '<img class="vkuva" src="'+e(x.kuva)+'" alt="'+e(x.nimi)+'" loading="lazy">'
+                    : '<div class="vkuva"></div>')+
+            '<div class="vinfo"><div class="vnimi">'+e(x.nimi)+'</div>'+
+              (String(x.rooli || '').trim() ? '<div class="vrooli">'+e(x.rooli)+'</div>' : '')+
+            '</div>'+
+          '</div>').join('');
+      } else vOsio.style.display = 'none';
+    }
+  }
+
+  /* NEWS — valinnainen osio.  /* NEWS — valinnainen osio. Tyhjä juttulista piilottaa koko osion.
      Jutun teksti kirjoitetaan editorissa tavallisena tekstinä:
      tyhjä rivi erottaa kappaleet, "## " tekee väliotsikon ja "- " luettelon. */
   {
