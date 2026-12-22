@@ -539,66 +539,121 @@ table.stand td .team{display:flex;align-items:center;gap:8px;text-transform:uppe
    (table.stand), joten rivien ulkoasu pysyy samana ilman kopioitua CSS:aa.
    Lisana vain pelaajan ja joukkueen sarakkeet seka kapean naytön saannot. */
 .porssialue{margin-bottom:34px}
-.porssialue .panel-head{padding:12px 9% 12px 26px}
-/* Taulukko keskitetaan ja sen leveys rajataan: koko sivun levyisella
-   rivilla pelaajan nimi venyi vasempaan reunaan ja luvut pakkautuivat
-   oikeaan, jolloin rivia joutui lukemaan kahdesta eri paasta. */
-table.porssi{max-width:620px;margin:0 auto}
-table.porssi th:first-child, table.porssi td:first-child{width:34px}
-table.porssi td.nimi{
-  font-family:'Saira Condensed',sans-serif;font-weight:700;font-size:14px;
+/* vasen sisennys seuraa palkin vinoa reunaa, joka skaalautuu leveyden mukana */
+.porssialue .panel-head{padding:12px 9% 12px max(26px,7.5%)}
+/* Koko paneelin leveys kaytossa (Janne 22.12.2026): leveana kaksi palstaa,
+   jolloin kuvat, nimet ja luvut ovat isoja eika nimen ja lukujen valiin jaa
+   tyhjaa. Rivi on ruudukko (tr = grid), joten otsikko- ja tietorivien
+   sarakkeet osuvat aina kohdakkain. --rivit = rivien maara palstalla (JS). */
+table.stand.porssi{--sarakkeet:92px minmax(0,1fr) 62px 62px 62px 78px;display:block;margin:6px 0 0}
+table.stand.porssi.mv{--sarakkeet:92px minmax(0,1fr) 62px 74px 62px 92px}
+table.stand.porssi thead, table.stand.porssi tbody{display:grid;grid-template-columns:minmax(0,1fr);gap:10px 26px}
+table.stand.porssi thead{margin-bottom:8px}
+table.stand.porssi thead tr.toinen{display:none}
+table.stand.porssi tr{display:grid;grid-template-columns:var(--sarakkeet)}
+table.stand.porssi th, table.stand.porssi td,
+table.stand.porssi th.c, table.stand.porssi td.c,
+table.stand.porssi th:first-child, table.stand.porssi td:first-child{width:auto}
+table.stand.porssi th{font-size:17px;padding:2px 4px}
+table.stand.porssi td{
+  display:flex;align-items:center;justify-content:center;
+  padding:10px 4px;font-size:23px;font-weight:600;
+}
+table.stand.porssi td:last-child{font-size:28px}
+table.stand.porssi td.nimi{
+  justify-content:flex-start;
+  font-family:'Saira Condensed',sans-serif;font-weight:700;font-size:27px;line-height:1.08;
   letter-spacing:.03em;text-transform:uppercase;color:#fff;
 }
-table.porssi th.jk, table.porssi td.jk{
-  width:92px;font-size:12px;letter-spacing:.05em;color:var(--muted);
-  text-transform:uppercase;font-family:'Saira Condensed',sans-serif;font-weight:700;
-}
-/* Sija koko sarjan pistepörssissä. Sarake on leveämpi kuin tavallinen
-   lukusarake, koska otsikko on sana eikä kirjain. */
-table.porssi th.liiga, table.porssi td.liiga{width:62px}
+/* Sija koko sarjan pistepörssissä. */
+table.stand.porssi td.liiga{font-family:'Saira Condensed',sans-serif;font-weight:800;
+  font-size:30px;color:var(--blue-bright)}
 /* Maalivahtien valiotsikko: samaa tyylia kuin taulukon otsikkorivi,
    mutta selvasti erottuva. */
-.porssi-vali{max-width:620px;margin:26px auto 2px;padding:0 6px;
-  font-family:'Saira Condensed',sans-serif;font-weight:800;font-size:16px;
-  letter-spacing:.14em;color:#fff;text-transform:uppercase}
-table.porssi.mv th.c:not(.liiga), table.porssi.mv td.c:not(.liiga){width:48px}
-table.porssi td.liiga{font-family:'Saira Condensed',sans-serif;font-weight:800;
-  font-size:16px;color:var(--blue-bright)}
-table.porssi tr.me td.liiga{color:#fff}
-/* Pelaajan kuva. Kuvat ovat pelaajakorttien 480×600 studiokuvia, joissa
-   pelaaja on keskella ja ylakulmassa seuran vaakuna. Pelkka object-fit:cover
-   nayttaisi koko leveyden (siis myos vaakunan), joten kuvaa suurennetaan
-   kehyksen sisalla ja kohdistetaan kasvoihin. */
-table.porssi td.nimi{padding-top:6px;padding-bottom:6px}
-.pnimi{display:flex;align-items:center;gap:14px}
+.porssi-vali{margin:34px 0 4px;padding:0 6px;
+  font-family:'Saira Condensed',sans-serif;font-weight:800;font-size:26px;
+  letter-spacing:.12em;color:#fff;text-transform:uppercase}
+.pnimi{display:flex;align-items:center;gap:20px;min-width:0}
 .pnimi .pkuva{
-  width:56px;height:56px;border-radius:50%;overflow:hidden;flex:0 0 auto;
+  position:relative;width:100px;height:100px;border-radius:50%;overflow:hidden;flex:0 0 auto;
   background:linear-gradient(180deg,#1b3a72,#0a1a3a);
-  box-shadow:inset 0 1px 0 rgba(255,255,255,.3),0 2px 5px rgba(0,0,0,.5);
+  box-shadow:0 0 0 2px rgba(150,180,220,.45),0 4px 12px rgba(0,0,0,.5);
   display:block;
 }
+/* Lahtotila; rajaaKasvot() (JS) tarkentaa kuvan kasvoihin latauksen jalkeen. */
 .pnimi .pkuva img{
   width:100%;height:100%;object-fit:cover;object-position:50% 12%;display:block;
 }
-/* Vaakuna ei ole muotokuva: se naytetaan kokonaan, ilman suurennusta ja
-   ilman pyoreaa kehysta. */
+.pnimi .pkuva img.rajattu{position:absolute;height:auto;max-width:none}
+/* Vaakuna ei ole muotokuva: se naytetaan kokonaan, ilman pyoreaa kehysta. */
 .pnimi .pkuva-vara{background:none;box-shadow:none;overflow:visible;
   filter:drop-shadow(0 2px 5px rgba(0,0,0,.55))}
-.pnimi .pkuva-vara img{object-fit:contain;object-position:50% 50%;transform:none}
-/* Oma pelaaja korostuu samalla tavalla kuin oma joukkue sarjataulukossa. */
-table.porssi tr.me td.nimi{color:#fff}
-table.porssi tr.me td.jk{color:#cfe0f5}
+.pnimi .pkuva-vara img{object-fit:contain;object-position:50% 50%}
+@media (min-width:1201px){
+  table.stand.porssi thead, table.stand.porssi tbody{grid-template-columns:repeat(2,minmax(0,1fr))}
+  table.stand.porssi tbody{grid-auto-flow:column;grid-template-rows:repeat(var(--rivit,8),1fr)}
+  table.stand.porssi.kaksi thead tr.toinen{display:grid}
+}
+/* kaksi palstaa mutta kapeampi ikkuna */
+@media (min-width:1201px) and (max-width:1540px){
+  table.stand.porssi{--sarakkeet:74px minmax(0,1fr) 44px 44px 44px 60px}
+  table.stand.porssi.mv{--sarakkeet:74px minmax(0,1fr) 44px 56px 44px 74px}
+  table.stand.porssi th{font-size:15px;letter-spacing:.06em}
+  table.stand.porssi td{font-size:21px}
+  table.stand.porssi td:last-child{font-size:25px}
+  table.stand.porssi td.nimi{font-size:23px}
+  table.stand.porssi td.liiga{font-size:26px}
+  .pnimi{gap:15px}
+  .pnimi .pkuva{width:88px;height:88px}
+}
+@media (max-width:760px){
+  table.stand.porssi{--sarakkeet:58px minmax(0,1fr) 40px 40px 40px 50px}
+  table.stand.porssi.mv{--sarakkeet:58px minmax(0,1fr) 40px 50px 40px 60px}
+  table.stand.porssi th{font-size:13px;letter-spacing:.06em;padding:2px}
+  table.stand.porssi td{font-size:18px;padding:8px 2px}
+  table.stand.porssi td:last-child{font-size:21px}
+  table.stand.porssi td.nimi{font-size:20px}
+  table.stand.porssi td.liiga{font-size:22px}
+  .porssi-vali{font-size:21px}
+  .pnimi{gap:12px}
+  .pnimi .pkuva{width:76px;height:76px}
+}
 /* Kapealla naytolla GP putoaa pois ennen muita: pelaajan nimi, maalit,
    syotot ja pisteet ovat se mita listasta luetaan. */
 @media (max-width:560px){
-  table.porssi th.gp, table.porssi td.gp{display:none}
-  table.porssi th.jk, table.porssi td.jk{width:64px;font-size:11px}
-  table.porssi td.nimi{font-size:12.5px}
-  table.porssi th.liiga, table.porssi td.liiga{width:40px}
-  table.porssi td.liiga{font-size:14px}
+  table.stand.porssi{--sarakkeet:44px minmax(0,1fr) 26px 26px 36px}
+  table.stand.porssi.mv{--sarakkeet:44px minmax(0,1fr) 32px 26px 44px}
+  table.stand.porssi tbody{gap:8px}
+  table.stand.porssi th{font-size:11px;letter-spacing:0}
+  table.stand.porssi.mv td:last-child{font-size:16px}
+  table.stand.porssi th.gp, table.stand.porssi td.gp{display:none}
+  table.stand.porssi td{font-size:16px}
+  table.stand.porssi td:last-child{font-size:18px}
+  table.stand.porssi td.nimi{font-size:17px;letter-spacing:.01em}
+  table.stand.porssi td.liiga{font-size:18px}
   .pnimi{gap:9px}
+  .pnimi .pkuva{width:60px;height:60px}
+}
+@media (max-width:400px){
+  .pnimi{gap:7px}
+  .pnimi .pkuva{width:52px;height:52px}
+  table.stand.porssi td.nimi{font-size:15.5px;letter-spacing:0}
+  table.stand.porssi.mv td.nimi{font-size:14.5px}
+}
+@media (max-width:370px){
   .pnimi .pkuva{width:42px;height:42px}
-  table.porssi.mv th, table.porssi.mv td{font-size:12px}
+  table.stand.porssi{--sarakkeet:38px minmax(0,1fr) 22px 22px 30px}
+  table.stand.porssi.mv{--sarakkeet:38px minmax(0,1fr) 28px 22px 38px}
+  table.stand.porssi th{font-size:9.5px}
+  table.stand.porssi td{font-size:14px}
+  table.stand.porssi td:last-child, table.stand.porssi td.liiga{font-size:16px}
+  table.stand.porssi td.nimi{font-size:14px}
+  table.stand.porssi.mv td.nimi{font-size:13px}
+  table.stand.porssi.mv td:last-child{font-size:14px}
+}
+@media (min-width:1201px){
+  .porssialue .panel-head h3{font-size:26px}
+  .porssialue .panel-head a{font-size:16px}
 }
 .videoalue{margin-bottom:34px}
 .videoalue .panel-head{padding:12px 9% 12px 26px}
@@ -1242,6 +1297,9 @@ footer{
       <thead>
         <tr><th class="c liiga">LEAGUE</th><th>PLAYER</th>
             <th class="c gp">GP</th><th class="c">G</th><th class="c">A</th><th class="c">PTS</th></tr>
+        <!-- toisen palstan otsikot, nakyvat vain leveana -->
+        <tr class="toinen" aria-hidden="true"><th class="c liiga">LEAGUE</th><th>PLAYER</th>
+            <th class="c gp">GP</th><th class="c">G</th><th class="c">A</th><th class="c">PTS</th></tr>
       </thead>
       <tbody id="porssi-rivit"></tbody>
     </table>
@@ -1251,6 +1309,9 @@ footer{
     <table class="stand porssi mv" id="mv-taulukko" style="display:none">
       <thead>
         <tr><th class="c liiga">LEAGUE</th><th>GOALIE</th>
+            <th class="c gp">GP</th><th class="c">SV</th><th class="c">GA</th><th class="c">SV%</th></tr>
+        <!-- toisen palstan otsikot, nakyvat vain leveana -->
+        <tr class="toinen" aria-hidden="true"><th class="c liiga">LEAGUE</th><th>GOALIE</th>
             <th class="c gp">GP</th><th class="c">SV</th><th class="c">GA</th><th class="c">SV%</th></tr>
       </thead>
       <tbody id="mv-rivit"></tbody>
@@ -1852,6 +1913,53 @@ footer{
           const lk = (S.logo && S.logo.kuva) || 'spirit_of_hockey_logo.png';
           return '<span class="pkuva pkuva-vara"><img src="'+e(lk)+'" alt="" loading="lazy"></span>';
         };
+        /* Tarkentaa pyorean kuvan kasvoihin. Korttikuvissa on ylhaalla
+           yksivarinen kaista (editorin "Siirra kuvaa alas" tekee sen), jonka
+           korkeus vaihtelee pelaajittain, joten kiintea rajaus ei toimi:
+           kaista mitataan kuvasta ja ohitetaan. Vaakasuunta tulee lampimien
+           (ihon) pikselien keskikohdasta - tausta ja paita ovat sinisia.
+           Jos kuvaa ei saa lukea, jaa tavallinen rajaus voimaan. */
+        const rajaaKasvot = img => {
+          try {
+            const W = 120, H = Math.round(W * img.naturalHeight / img.naturalWidth);
+            const c = document.createElement('canvas'); c.width = W; c.height = H;
+            const ctx = c.getContext('2d', { willReadFrequently: true });
+            ctx.drawImage(img, 0, 0, W, H);
+            const d = ctx.getImageData(0, 0, W, H).data;
+            let kaista = 0;
+            for(; kaista < H * 0.6; kaista++){
+              let eri = 0;
+              for(let x = 0; x < W; x++){
+                const k = (kaista * W + x) * 4;
+                if(Math.abs(d[k]-d[0]) + Math.abs(d[k+1]-d[1]) + Math.abs(d[k+2]-d[2]) > 36) eri++;
+              }
+              if(eri > W * 0.08) break;
+            }
+            if(kaista >= H * 0.6) return;
+            const SIVU = 0.58;
+            let summa = 0, maara = 0;
+            for(let y = kaista; y < Math.min(H, kaista + W * SIVU); y++)
+              for(let x = 0; x < W; x++){
+                const k = (y * W + x) * 4;
+                if(d[k] > 70 && d[k] > d[k+2] + 18){ summa += x; maara++; }
+              }
+            const kx = maara > 60 ? Math.min(.62, Math.max(.38, summa / maara / W)) : .5;
+            const yla = Math.max(0, Math.min(kaista / W + 0.03, H / W - SIVU));
+            img.style.width = (100 / SIVU) + '%';
+            img.style.left = (-(kx - SIVU / 2) / SIVU * 100) + '%';
+            img.style.top = (-yla / SIVU * 100) + '%';
+            img.classList.add('rajattu');
+          } catch(virhe){ /* tavallinen rajaus riittaa */ }
+        };
+        const kohdistaKuvat = taulu => {
+          const n = taulu.querySelectorAll('tbody tr').length;
+          taulu.style.setProperty('--rivit', Math.max(1, Math.ceil(n / 2)));
+          taulu.classList.toggle('kaksi', n > 1);
+          taulu.querySelectorAll('.pkuva:not(.pkuva-vara) img').forEach(img => {
+            if(img.complete && img.naturalWidth) rajaaKasvot(img);
+            else img.addEventListener('load', () => rajaaKasvot(img), { once: true });
+          });
+        };
         /* Riveja ei korosteta: kaikki ovat omia, ja joka rivin korostus
            tekisi paneelista yhden sinisen seinan. */
         $('porssi-rivit').innerHTML = nakyvatPorssi.map((x, i) =>
@@ -1867,6 +1975,7 @@ footer{
             '<td class="c">'+e(x.s == null ? '' : x.s)+'</td>'+
             '<td class="c">'+e(x.p == null ? '' : x.p)+'</td>'+
           '</tr>').join('');
+        kohdistaKuvat($('porssi-rivit').closest('table'));
         /* Maalivahdit samalla kuvalogiikalla. Sarjasija = sija sarjan
            maalivahtitilastossa (torjuntaprosentti). */
         const mvt = $('mv-taulukko'), mvo = $('mv-otsikko');
@@ -1886,6 +1995,7 @@ footer{
                 '<td class="c">'+e(x.paastetyt == null ? '' : x.paastetyt)+'</td>'+
                 '<td class="c">'+e(x.prosentti == null ? '' : x.prosentti)+'</td>'+
               '</tr>').join('');
+            kohdistaKuvat(mvt);
           } else { mvo.style.display = 'none'; mvt.style.display = 'none'; }
         }
       } else porssiOsio.style.display = 'none';
