@@ -192,10 +192,10 @@ const SISALTO = {
     otsikko: "                   LATEST VIDEO",
     linkkiTeksti: "ALL VIDEOS ›",
     linkki: "https://www.youtube.com/@SpiritOfHockeyFinland",
-    videoId: "yFSYaOG0EME",
-    videonOtsikko: "THE START OF PRESEASON WAS CRAZY | Inside Spirit 5",
-    kuvaus: "",
-    kesto: "7:45"
+    videoId: "tF5FlY2Gyc8",
+    videonOtsikko: "3 Goals in 69 Seconds! | Spirit of Hockey vs LäKi | U20 Highlights & Coach Interviews",
+    kuvaus: "Down 3–6 with less than three minutes to play, Spirit scored three goals in 69 seconds to earn a 6–6 draw against LäKi in Somero. Game highlights plus pre- and post-game interviews with the coaching staff.",
+    kesto: "9:07"
   },
 
   // ---------- LOGO ----------
