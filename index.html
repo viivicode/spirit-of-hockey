@@ -222,7 +222,7 @@ nav.mainnav a.active::after{
 }
 .topbg > *{position:relative;z-index:2}
 .hero{display:block;position:relative;min-height:580px;padding:30px 10px 90px}
-.hero-left{padding-left:10px;max-width:660px;margin-top:36px}
+.hero-left{padding-left:10px;max-width:780px;margin-top:36px}
 .hero-title{
   font-family:'Saira Condensed',sans-serif;font-style:italic;font-weight:900;
   font-size:clamp(64px,7.6vw,118px);line-height:.92;letter-spacing:.01em;text-transform:uppercase;
@@ -233,6 +233,16 @@ nav.mainnav a.active::after{
   text-shadow:0 2px 6px rgba(0,0,0,.6);
 }
 .hero-ctas{display:flex;gap:22px;flex-wrap:wrap}
+/* Kauden mainosvideo heron sisällä, heti ennen APPLY-nappia. Tyhjä video = piilossa. */
+.hero-mainos{width:min(760px,100%);margin:0 0 30px}
+.hm-paa{display:flex;align-items:center;gap:12px;margin:0 0 10px}
+.hm-merkki{
+  font-family:'Saira Condensed',sans-serif;font-weight:700;font-size:15px;letter-spacing:.2em;
+  text-transform:uppercase;color:#dbe6f3;text-shadow:0 2px 6px rgba(0,0,0,.6);
+}
+.hm-merkki:empty{display:none}
+.hm-paa::after{content:"";flex:1;height:1px;background:linear-gradient(90deg,rgba(160,185,215,.55),rgba(160,185,215,0))}
+.hero-video{box-shadow:0 18px 44px rgba(0,0,0,.6),0 0 0 1px rgba(63,140,255,.12)}
 .cta{
   display:flex;align-items:center;gap:16px;min-width:310px;
   padding:20px 34px 20px 26px;border-radius:16px;cursor:pointer;text-decoration:none;
@@ -1033,6 +1043,10 @@ footer{
   .hero{padding:30px 18px 50px;min-height:auto}
   .hero-title{font-size:clamp(46px,13vw,74px)}
   .hero-ctas{gap:14px}
+  .hero-mainos{margin-bottom:22px}
+  .hm-merkki{font-size:13px;letter-spacing:.14em}
+  .hero-video .toista{width:64px;height:64px}
+  .hero-video .toista span{font-size:22px;margin-left:4px}
   .cta{min-width:0;width:100%;padding:16px 22px}
   .logo-badge img{width:min(var(--logo-w,170px),150px)}
   nav.mainnav a{font-size:17px;padding:8px 12px;letter-spacing:.1em}
@@ -1102,6 +1116,10 @@ footer{
   <div class="hero-left">
     <h1 class="hero-title chrome"><span id="hero-rivi1"></span><br><span id="hero-rivi2"></span></h1>
     <p class="hero-sub" id="hero-alaotsikko"></p>
+    <div class="hero-mainos" id="hero-mainos" style="display:none">
+      <div class="hm-paa"><span class="hm-merkki" id="hero-mainos-teksti"></span></div>
+      <div class="videoruutu hero-video" id="hero-video"></div>
+    </div>
     <div class="hero-ctas">
       <a class="cta" id="hero-nappi1" href="#">
         <span class="ic">
@@ -2617,6 +2635,37 @@ footer{
     const o = a.match(/(\d+)h/), min = a.match(/(\d+)m/), sek = a.match(/(\d+)s/);
     return (o ? +o[1]*3600 : 0) + (min ? +min[1]*60 : 0) + (sek ? +sek[1] : 0);
   };
+  /* heron mainosvideo (hero.video): klikkaus vaihtaa kuvan YouTube-soittimeen */
+  {
+    const hm = $('hero-mainos'), hv = $('hero-video');
+    const h = S.hero || {}, hid = ytTunnus(h.video);
+    if(hm && hv){
+      if(hid){
+        const alku = ytAlku(h.video), nimi = h.videoTeksti || 'Spirit of Hockey';
+        hm.style.display = '';
+        $('hero-mainos-teksti').textContent = h.videoTeksti || '';
+        hv.classList.remove('soi');
+        hv.innerHTML =
+          '<img src="https://i.ytimg.com/vi/'+hid+'/maxresdefault.jpg" alt="'+e(nimi)+'" '+
+          'onerror="this.onerror=null;this.src=\'https://i.ytimg.com/vi/'+hid+'/hqdefault.jpg\'">'+
+          '<div class="toista"><span>\u25b6</span></div>'+
+          (h.videoKesto ? '<span class="kesto">'+e(h.videoKesto)+'</span>' : '');
+        hv.onclick = () => {
+          if(hv.classList.contains('soi')) return;
+          hv.classList.add('soi');
+          hv.innerHTML =
+            '<iframe src="https://www.youtube-nocookie.com/embed/'+hid+
+            '?autoplay=1&rel=0'+(alku ? '&start='+alku : '')+'" '+
+            'title="'+e(nimi)+'" allow="accelerometer; autoplay; clipboard-write; '+
+            'encrypted-media; gyroscope; picture-in-picture; web-share" allowfullscreen></iframe>';
+        };
+      } else {
+        hm.style.display = 'none';
+        hv.innerHTML = '';
+        hv.onclick = null;
+      }
+    }
+  }
   const hakuTausta = $('haku-tausta');
   if(hakuTausta){
     const ha = hakuAsetus();
