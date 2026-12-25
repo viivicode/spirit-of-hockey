@@ -38,6 +38,11 @@ const SISALTO = {
     seuraavaPeli: { otsikko: "NEXT GAME", rivi1: "vs. GrIFK", rivi2: "AUG 15, 2026 • 18:30 EEST", rivi3: "KAUNIAINEN",
                     mainosTeksti: "WATCH GAMES LIVE ON LEIJONAT.TV — 15,99 €/MONTH", mainosLinkki: "https://www.leijonat.tv" },
     viimeisinTulos: { otsikko: "LATEST RESULT", rivi1: "W 10–5 vs. LeKi Ak", rivi2: "DEC 13, 2026", rivi3: "SOMERO" },
+    peliTarinat: [
+      {"tulos": "W 10–5 vs. LeKi Ak", "pvm": "DEC 13, 2026", "videoId": ""},
+      {"tulos": "W 11–7 @ Uplakers", "pvm": "DEC 12, 2026", "videoId": ""},
+      {"tulos": "T 6–6 vs. LäKi", "pvm": "NOV 29, 2026", "videoId": ""}
+    ],
     kansainvalisetPelaajat: { otsikko: "INTERNATIONAL PLAYERS", iso_numero: "", alateksti: "FROM 7 COUNTRIES" },
     treenit: { otsikko: "ELITE TRAINING", rivi1: "HIGH PERFORMANCE COACHING", rivi2: "WORLD-CLASS FACILITIES", rivi3: "ACADEMIC SUPPORT" }
   },

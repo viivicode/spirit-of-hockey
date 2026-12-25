@@ -309,6 +309,29 @@ nav.mainnav a.active::after{
 }
 .strip a.tvlinkki:hover{color:#9dd0ff;border-bottom-color:rgba(157,208,255,.8)}
 
+/* PAST GAMES (NS-002): viides laatikko; leveana tiiviimpi rivi, jotta viisi mahtuu vierekkain */
+.strip .menneet-rivi{display:block;margin-bottom:7px;line-height:1.35}
+.strip .menneet-rivi:last-child{margin-bottom:0}
+.strip .menneet-rivi small{font-size:12.5px;letter-spacing:.04em;white-space:nowrap}
+.strip .menneet-rivi a.tvlinkki{margin:0 0 0 8px;font-size:13px;white-space:nowrap}
+@media(min-width:1201px){
+  .strip.viisi{grid-template-columns:1.14fr .96fr 1.1fr .95fr 1.22fr;padding-left:36px;padding-right:24px}
+  .strip.viisi .cell{padding:4px 11px;gap:11px}
+  .strip.viisi .cell:last-child{padding-right:40px}
+  .strip.viisi .icon{width:44px;height:44px}
+  .strip.viisi .icon svg{width:22px;height:22px}
+  .strip.viisi h4{font-size:16px;letter-spacing:.1em}
+  .strip.viisi p{font-size:13px;letter-spacing:.02em}
+}
+@media(max-width:760px){
+  .strip.viisi p{font-size:13.5px;letter-spacing:.01em}
+  .strip.viisi h4{font-size:16px;letter-spacing:.11em}
+}
+@media(min-width:761px) and (max-width:1200px){
+  .strip.viisi .cell:nth-child(3)::before,.strip.viisi .cell:nth-child(5)::before{display:none}
+  .strip.viisi .cell:last-child{grid-column:1 / -1}
+}
+
 /* ================= PANELS ================= */
 .panels{display:grid;grid-template-columns:minmax(0,1.02fr) minmax(0,1.25fr) minmax(0,1fr);gap:24px;margin-bottom:34px}
 /* pelaajapaneeli piilotetaan kun pelaajalista on tyhjä (ks. renderöintiskripti) —
@@ -1279,6 +1302,16 @@ footer{
       <div>
         <h4 id="info2-otsikko"></h4>
         <p><b id="info2-r1"></b><br><span id="info2-r2"></span><br><span id="info2-r3"></span></p>
+        <a id="info2-tarina" class="tvlinkki" target="_blank" rel="noopener" style="display:none"></a>
+      </div>
+    </div>
+    <div class="cell" id="info-menneet" style="display:none">
+      <span class="icon">
+        <svg width="28" height="28" viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="1.8"><path d="M4 12a8 8 0 1 0 2.6-5.9"/><path d="M4 4v4h4M12 8v4l3 2"/></svg>
+      </span>
+      <div>
+        <h4>PAST GAMES</h4>
+        <p id="info-menneet-lista"></p>
       </div>
     </div>
     <div class="cell">
@@ -1813,6 +1846,24 @@ footer{
   }
   $('info2-otsikko').textContent=i.viimeisinTulos.otsikko;
   $('info2-r1').textContent=i.viimeisinTulos.rivi1; $('info2-r2').textContent=i.viimeisinTulos.rivi2; $('info2-r3').textContent=i.viimeisinTulos.rivi3;
+  /* GAME STORY + PAST GAMES: yksi lista (i.peliTarinat). Peli, jonka pvm = tuloksen paiva (rivi2), saa linkin LATEST RESULT -kohtaan; muista kolme uusinta PAST GAMES -kohtaan. */
+  {
+    const pt = (i.peliTarinat || []).slice().sort((a, b) => Date.parse(b.pvm) - Date.parse(a.pvm));
+    const nyt = String(i.viimeisinTulos.rivi2 || '').trim(), ok = v => /^[\w-]{11}$/.test(String(v || '').trim());
+    const linkita = (el, p, teksti) => { el.textContent = teksti; el.href = 'https://www.youtube.com/watch?v=' + String(p.videoId).trim(); el.target = '_blank'; el.rel = 'noopener'; el.className = 'tvlinkki'; el.style.display = 'inline-block'; };
+    const viime = pt.find(p => String(p.pvm).trim() === nyt), gEl = $('info2-tarina');
+    if(gEl && viime && ok(viime.videoId)) linkita(gEl, viime, '\u25B6 GAME STORY');
+    const menneet = pt.filter(p => Date.parse(p.pvm) < Date.parse(nyt)).slice(0, 3), mL = $('info-menneet-lista');
+    if(mL && menneet.length){
+      menneet.forEach(p => {
+        const r = document.createElement('span'), b = document.createElement('b'), d = document.createElement('small'); r.className = 'menneet-rivi';
+        b.textContent = p.tulos; d.textContent = String(p.pvm).replace(/,\s*\d{4}$/, ''); r.append(b, document.createElement('br'), d);
+        if(ok(p.videoId)){ const a = document.createElement('a'); linkita(a, p, '\u25B6 GAME STORY'); a.setAttribute('aria-label', 'Watch the Game Story: ' + p.tulos); r.append(a); }
+        mL.append(r);
+      });
+      $('info-menneet').style.display = ''; $('info-menneet').parentElement.classList.add('viisi');
+    }
+  }
   $('info3-otsikko').textContent=i.kansainvalisetPelaajat.otsikko;
   $('info3-numero').textContent=i.kansainvalisetPelaajat.iso_numero;
   $('info3-alateksti').textContent=i.kansainvalisetPelaajat.alateksti;
