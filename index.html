@@ -1060,6 +1060,22 @@ table.stand.porssi td.liiga{font-family:'Saira Condensed',sans-serif;font-weight
 .juttu:focus-visible{outline:2px solid var(--blue-bright);outline-offset:3px}
 .juttu-kuva{aspect-ratio:16/9;background:#0b1730;overflow:hidden;flex:0 0 auto}
 .juttu-kuva img{width:100%;height:100%;object-fit:cover;display:block}
+/* GAME STORY -video jutussa (NS-003) */
+.juttu-kuva.jv,.ji-kuva.jv{position:relative}
+.jv .jv-nappi{position:absolute;right:12px;bottom:12px;padding:6px 12px;border-radius:8px;background:rgba(5,14,34,.88);border:1px solid rgba(95,176,255,.6);
+  font-family:'Saira Condensed',sans-serif;font-size:16px;font-weight:700;letter-spacing:.09em;color:#fff}
+.juttu-iso .ji-kuva.jv{aspect-ratio:16/9;cursor:pointer}
+.juttu-iso .ji-kuva.jv img{height:100%;object-fit:cover}
+.juttu-iso .ji-kuva.jv:focus-visible{outline:2px solid var(--blue-bright);outline-offset:3px}
+.ji-kuva.jv iframe{position:absolute;inset:0;width:100%;height:100%;border:0}
+@media(min-width:900px){
+  .juttu.jv-levea{grid-column:1 / -1;flex-direction:row;align-items:center}
+  .juttu.jv-levea .juttu-kuva{width:42%}
+  .juttu.jv-levea + .juttu:last-child{grid-column:1 / -1}
+  .juttu.jv-levea .juttu-teksti{padding:18px 28px;gap:10px}
+  .juttu.jv-levea .juttu-otsikko{font-size:26px;line-height:1.2}
+  .juttu.jv-levea .juttu-ingressi{font-size:15.5px;flex:none}
+}
 .juttu-teksti{padding:14px 16px 16px;display:flex;flex-direction:column;gap:7px;flex:1}
 .juttu-pvm{
   font-family:'Saira Condensed',sans-serif;font-weight:700;font-size:11.5px;
@@ -2158,6 +2174,15 @@ footer{
     }
   }
 
+  /* Jutun video = saman pelipaivan GAME STORY (infopalkki.peliTarinat). */
+  const juttuVideo = j => {
+    const p = ((S.infopalkki && S.infopalkki.peliTarinat) || []).find(x => x && String(x.pvm || '').trim() && String(x.pvm).trim() === String(j.pvm || '').trim());
+    const id = p ? String(p.videoId || '').trim() : '';
+    return /^[\w-]{11}$/.test(id) ? id : '';
+  };
+  const juttuVideoKuva = (id, luokka, maar) => '<div class="'+luokka+' jv"'+maar+'><img src="https://i.ytimg.com/vi/'+id+'/maxresdefault.jpg" alt="" loading="lazy" '+
+    'onerror="this.onerror=null;this.src=\'https://i.ytimg.com/vi/'+id+'/hqdefault.jpg\'"><span class="jv-nappi">\u25B6 WATCH</span></div>';
+
   /* NEWS — valinnainen osio.  /* NEWS — valinnainen osio. Tyhjä juttulista piilottaa koko osion.
      Jutun teksti kirjoitetaan editorissa tavallisena tekstinä:
      tyhjä rivi erottaa kappaleet, "## " tekee väliotsikon ja "- " luettelon. */
@@ -2181,8 +2206,8 @@ footer{
         }
         const maara = Math.max(1, Math.min(24, +(uu.maara) || 3));
         $('uutiset-lista').innerHTML = parit.slice(0, maara).map(({j, i}) =>
-          '<article class="juttu" data-j="'+i+'" tabindex="0" role="button">'+
-            (String(j.kuva || '').trim()
+          '<article class="juttu'+(juttuVideo(j) ? ' jv-levea' : '')+'" data-j="'+i+'" tabindex="0" role="button">'+
+            (juttuVideo(j) ? juttuVideoKuva(juttuVideo(j), 'juttu-kuva', '') : String(j.kuva || '').trim()
               ? '<div class="juttu-kuva"><img src="'+e(j.kuva)+'" alt="" loading="lazy"></div>' : '')+
             '<div class="juttu-teksti">'+
               (String(j.pvm || '').trim() ? '<div class="juttu-pvm">'+e(j.pvm)+'</div>' : '')+
@@ -2787,7 +2812,8 @@ footer{
     return ulos;
   };
   const juttuSivu = j =>
-    (String(j.kuva || '').trim() ? '<div class="ji-kuva"><img src="'+e(j.kuva)+'" alt=""></div>' : '')+
+    (juttuVideo(j) ? juttuVideoKuva(juttuVideo(j), 'ji-kuva', ' data-yt="'+juttuVideo(j)+'" tabindex="0" role="button" aria-label="Play the Game Story video"')
+      : String(j.kuva || '').trim() ? '<div class="ji-kuva"><img src="'+e(j.kuva)+'" alt=""></div>' : '')+
     (String(j.pvm || '').trim() ? '<div class="ji-pvm">'+e(j.pvm)+'</div>' : '')+
     '<h3>'+e(j.otsikko || '')+'</h3>'+
     (String(j.ingressi || '').trim() ? '<p class="ji-ingressi">'+e(j.ingressi)+'</p>' : '')+
@@ -2796,7 +2822,14 @@ footer{
     window.__juttuAlustettu = true;
     const jTausta = $('juttu-tausta');
     if(jTausta){
-      const jSulje = () => jTausta.classList.remove('auki');
+      const jSulje = () => { jTausta.classList.remove('auki'); const f = jTausta.querySelector('iframe'); if(f) f.remove(); };   /* video ei jaa soimaan */
+      const jSoita = v => {
+        const id = v.getAttribute('data-yt') || '';
+        if(!/^[\w-]{11}$/.test(id) || v.querySelector('iframe')) return;
+        v.innerHTML = '<iframe src="https://www.youtube-nocookie.com/embed/'+id+'?autoplay=1&rel=0&playsinline=1" title="Game Story" allow="autoplay; encrypted-media; fullscreen; picture-in-picture" allowfullscreen></iframe>';
+      };
+      jTausta.addEventListener('click', ev => { const v = ev.target.closest && ev.target.closest('.ji-kuva.jv'); if(v) jSoita(v); });
+      jTausta.addEventListener('keydown', ev => { if(ev.key === 'Enter' && ev.target.matches && ev.target.matches('.ji-kuva.jv')){ ev.preventDefault(); jSoita(ev.target); } });
       const avaa = kortti => {
         const sis = (window.SISALTO || S);
         const j = sis.uutiset && sis.uutiset.jutut && sis.uutiset.jutut[+kortti.getAttribute('data-j')];
