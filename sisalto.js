@@ -184,7 +184,7 @@ const SISALTO = {
       { sija: 5, sarjasija: 73, nimi: "Pablo Puertas", joukkue: "Spirit", o: 3, m: 1, s: 3, p: 4, oma: true },
       { sija: 6, sarjasija: 86, nimi: "Matias Perez Pastorino", joukkue: "Spirit", o: 3, m: 1, s: 2, p: 3, oma: true },
       { sija: 7, sarjasija: 100, nimi: "Vladimir Telli", joukkue: "Spirit", o: 3, m: 0, s: 3, p: 3, oma: true },
-      { sija: 8, sarjasija: 129, nimi: "Nolan McKenzie", joukkue: "Spirit", o: 3, m: 0, s: 2, p: 2, oma: true },
+      { sija: 8, sarjasija: 129, nimi: "Nathan McKenzie", joukkue: "Spirit", o: 3, m: 0, s: 2, p: 2, oma: true },
       { sija: 9, sarjasija: 173, nimi: "Elias Lauren", joukkue: "Spirit", o: 2, m: 0, s: 1, p: 1, oma: true },
       { sija: 10, sarjasija: 175, nimi: "Zachary Plys", joukkue: "Spirit", o: 2, m: 0, s: 1, p: 1, oma: true },
       { sija: 11, sarjasija: 184, nimi: "Jeemil Varvikko", joukkue: "Spirit", o: 3, m: 0, s: 1, p: 1, oma: true },
