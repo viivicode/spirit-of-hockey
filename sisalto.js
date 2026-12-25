@@ -39,7 +39,7 @@ const SISALTO = {
                     mainosTeksti: "WATCH GAMES LIVE ON LEIJONAT.TV — 15,99 €/MONTH", mainosLinkki: "https://www.leijonat.tv" },
     viimeisinTulos: { otsikko: "LATEST RESULT", rivi1: "W 10–5 vs. LeKi Ak", rivi2: "DEC 13, 2026", rivi3: "SOMERO" },
     peliTarinat: [
-      {"tulos": "W 10–5 vs. LeKi Ak", "pvm": "DEC 13, 2026", "videoId": ""},
+      {"tulos": "W 10–5 vs. LeKi Ak", "pvm": "DEC 13, 2026", "videoId": "A0-RRYqzUV8"},
       {"tulos": "W 11–7 @ Uplakers", "pvm": "DEC 12, 2026", "videoId": ""},
       {"tulos": "T 6–6 vs. LäKi", "pvm": "NOV 29, 2026", "videoId": ""}
     ],
