@@ -248,7 +248,7 @@ const SISALTO = {
     ryhmakuva: "valmentajat-2027-28.jpg",
     kuvateksti: "Spirit U20 coaching staff for the 2027–28 season",
     lista: [
-      { nimi: "Eetu Kilpi", rooli: "Head Coach & Goaltending Coach", kausi: "", kuva: "valmentaja-eetu-kilpi.jpg" },
+      { nimi: "Eetu Kilpi", rooli: "Head Coach & Goaltending Coach", kausi: "", kuva: "valmentaja-eetu-kilpi.jpg", puhelin: "+358 50 330 2271", sposti: "eetu.kilpi@spiritofhockey.fi", instagram: "" },
       { nimi: "Jeemil Varvikko", rooli: "Assistant Coach", kausi: "2027–28", kuva: "valmentaja-jeemil-varvikko.jpg" },
       { nimi: "Leevi Kilpi", rooli: "Assistant Coach", kausi: "2027–28", kuva: "valmentaja-leevi-kilpi.jpg" }
     ]

@@ -983,6 +983,13 @@ table.stand.porssi td.liiga{font-family:'Saira Condensed',sans-serif;font-weight
   text-transform:uppercase;line-height:1.15}
 .vcard .vrooli{text-wrap:balance;margin-top:4px;font-size:11.5px;font-weight:700;letter-spacing:.06em;
   color:var(--blue-bright);text-transform:uppercase}
+/* Valmentajan omat yhteystiedot (puhelin, sposti, instagram; valinnaiset) */
+.valm-kortit .vcard{display:flex;flex-direction:column}
+.valm-kortit .vinfo{flex:1}
+.vcard .vyht{margin-top:9px;padding-top:8px;border-top:1px solid rgba(140,170,210,.22);
+  display:flex;flex-direction:column;gap:2px}
+.vcard .vyht a{color:#dbe6f3;text-decoration:none;font-size:12.5px;line-height:1.3;padding:4px 0;overflow-wrap:anywhere}
+.vcard .vyht a:hover{color:#fff;text-shadow:0 0 10px var(--blue-glow)}
 /* Kausimerkki (esim. 2027–28) kortin kulmassa: kertoo että rooli alkaa vasta
    ensi kaudella - nyt molemmat ovat vielä joukkueen pelaajia. */
 .vcard .vkausi{position:absolute;top:10px;right:10px;z-index:2;padding:3px 8px;border-radius:999px;
@@ -994,6 +1001,7 @@ table.stand.porssi td.liiga{font-family:'Saira Condensed',sans-serif;font-weight
   .valm-kortit .vcard{width:calc((100% - 20px) / 3)}
   .vcard .vnimi{font-size:13px}
   .vcard .vrooli{font-size:10px}
+  .vcard .vyht a{font-size:11.5px;padding:5px 0}
 }
 @media (max-width:480px){
   .valm-kortit .vcard{width:calc((100% - 10px) / 2)}
@@ -2138,6 +2146,11 @@ footer{
                     : '<div class="vkuva"></div>')+
             '<div class="vinfo"><div class="vnimi">'+e(x.nimi)+'</div>'+
               (String(x.rooli || '').trim() ? '<div class="vrooli">'+e(x.rooli)+'</div>' : '')+
+              (x.puhelin || x.sposti || x.instagram ? '<div class="vyht">'+
+                (x.puhelin ? '<a href="tel:'+e(String(x.puhelin).replace(/[^+0-9]/g,''))+'">'+e(x.puhelin)+'</a>' : '')+
+                (x.sposti ? '<a href="mailto:'+e(x.sposti)+'">'+e(x.sposti).replace('@','<wbr>@')+'</a>' : '')+
+                (x.instagram ? '<a href="https://www.instagram.com/'+e(x.instagram)+'/" target="_blank" rel="noopener" aria-label="Instagram @'+e(x.instagram)+'">Instagram @'+e(x.instagram)+'</a>' : '')+
+              '</div>' : '')+
             '</div>'+
           '</div>').join('');
       } else vOsio.style.display = 'none';
