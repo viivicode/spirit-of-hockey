@@ -1478,7 +1478,7 @@ footer{
   <div class="haku metal" role="dialog" aria-modal="true" aria-labelledby="haku-otsikko">
     <button type="button" class="haku-sulje" id="haku-sulje" aria-label="Close">✕</button>
     <h3 class="chrome" id="haku-otsikko">ROSTER APPLICATION</h3>
-    <p class="haku-seloste">Fill in your details. Pressing <b>Send application</b> opens your email app with the application ready — just hit send.</p>
+    <p class="haku-seloste" id="haku-ohje">Fill in your details and press <b>Send application</b>. It goes straight to our staff.</p>
     <div class="videoruutu haku-video" id="haku-video" style="display:none"></div>
     <form id="haku-lomake">
       <div><label for="haku-nimi">Full name</label><input id="haku-nimi" name="nimi" required autocomplete="name"></div>
@@ -1503,17 +1503,20 @@ footer{
           <option>Another website or forum</option>
           <option>Other</option>
         </select></div>
-      <button type="submit" class="haku-laheta">SEND APPLICATION</button>
+      <div aria-hidden="true" style="position:absolute;left:-9999px;width:1px;height:1px;overflow:hidden"><label for="haku-hunaja">Leave this empty</label><input id="haku-hunaja" name="hunaja" tabindex="-1" autocomplete="off"></div>
+      <button type="submit" class="haku-laheta" id="haku-laheta">SEND APPLICATION</button>
+      <p class="haku-vihje">Only Spirit of Hockey staff see your details, and we use them only for your application. Ask us and we will delete them. Under 18? Check with a parent or guardian first.</p>
     </form>
+    <div id="haku-kiitos" role="status" tabindex="-1" style="display:none"><h3 class="chrome">APPLICATION RECEIVED</h3><p class="haku-seloste">Thank you! Your application is with our staff. We will reply to the email address you gave us.</p></div>
     <div class="haku-vara" id="haku-vara">
-      <p class="haku-vihje" style="margin:0"><b>Nothing happened?</b> No worries — your application is ready below. Open it in Gmail, or copy it and paste into any email to <a id="haku-sposti-linkki2" href="#">&hellip;</a>:</p>
+      <p class="haku-vihje" style="margin:0"><b>We could not send it from this page.</b> No worries, your application is ready below. Open it in Gmail, or copy it and paste into any email to <a id="haku-sposti-linkki2" href="#">&hellip;</a>:</p>
       <div class="haku-varanapit">
         <a class="haku-varanappi" id="haku-gmail" target="_blank" rel="noopener" href="#">Open in Gmail</a>
         <button type="button" class="haku-varanappi" id="haku-kopioi">Copy application</button>
       </div>
       <textarea id="haku-teksti" readonly rows="8"></textarea>
     </div>
-    <p class="haku-vihje">If the button doesn't open your email app, send the details above directly to <a id="haku-sposti-linkki" href="#">&hellip;</a>.</p>
+    <p class="haku-vihje">Questions? Write to <a id="haku-sposti-linkki" href="#">&hellip;</a>.</p>
   </div>
 </div>
 
@@ -2819,6 +2822,22 @@ footer{
       window.__hakuAlustettu = true;
       const editorissa = () => !!document.getElementById('ed-tyyli');
       const sulje = () => hakuTausta.classList.remove('auki');
+      /* 23.12.2026: hakemus lähtee suoraan palvelimelle. Jos se ei onnistu, vanha sähköpostireitti (haku-vara) jää käyttöön. */
+      let hakuAvattu = Date.now(), hakuLaskettu = false;
+      const hakuLaheta = (polku, tiedot) => {
+        const k = new AbortController(), t = setTimeout(() => k.abort(), 15000);
+        return fetch('https://hakemus.spiritofhockey.fi' + polku, {method: 'POST', headers: {'Content-Type': 'application/json'}, body: JSON.stringify(tiedot), signal: k.signal})
+          .then(v => v.json()).then(v => { if(!v.ok) throw new Error(v.syy || 'virhe'); }).finally(() => clearTimeout(t));
+      };
+      /* mistä kävijä tuli: mainoslinkin utm_source tai edellisen sivuston nimi, ei muuta */
+      const hakuViite = () => {
+        try {
+          const u = new URLSearchParams(location.search), l = [u.get('utm_source'), u.get('utm_campaign')].filter(Boolean).join(' / ');
+          if(l) return l;
+          const h = document.referrer ? new URL(document.referrer).hostname.replace(/^www\./, '') : '';
+          return h && h !== location.hostname.replace(/^www\./, '') ? h : '';
+        } catch(e){ return ''; }
+      };
       document.addEventListener('click', ev => {
         if(editorissa()) return;
         const a = ev.target && ev.target.closest ? ev.target.closest('a') : null;
@@ -2828,6 +2847,9 @@ footer{
           ev.preventDefault();
           $('haku-vara').classList.remove('nakyy');
           hakuTausta.classList.add('auki');
+          $('haku-lomake').style.display = ''; $('haku-kiitos').style.display = 'none'; $('haku-ohje').style.display = '';
+          hakuAvattu = Date.now();
+          if(!hakuLaskettu){ hakuLaskettu = true; hakuLaheta('/avattu', {viite: hakuViite()}).catch(() => {}); }
           const ek = hakuTausta.querySelector('input'); if(ek) ek.focus();
         }
       });
@@ -2860,8 +2882,16 @@ footer{
           '&to=' + encodeURIComponent(sposti) +
           '&su=' + encodeURIComponent(aihe) + '&body=' + encodeURIComponent(runko);
         $('haku-teksti').value = 'To: ' + sposti + '\nSubject: ' + aihe + '\n\n' + runko;
-        $('haku-vara').classList.add('nakyy');
-        location.href = osoite;
+        const nappi = $('haku-laheta'), tiedot = {hunaja: f.elements.hunaja.value, kesto: Date.now() - hakuAvattu, viite: hakuViite()};
+        ['nimi', 'syntymavuosi', 'pelipaikka', 'maa', 'sposti', 'puhelin', 'lahde'].forEach(n => { tiedot[n] = arvo(n); });
+        if(nappi.disabled) return;
+        nappi.disabled = true; nappi.textContent = 'SENDING…';
+        $('haku-vara').classList.remove('nakyy');
+        hakuLaheta('/hakemus', tiedot).then(() => {
+          f.reset(); f.style.display = 'none'; $('haku-ohje').style.display = 'none';
+          $('haku-kiitos').style.display = ''; $('haku-kiitos').focus();
+        }, () => { $('haku-vara').classList.add('nakyy'); $('haku-vara').scrollIntoView({block: 'nearest'}); location.href = osoite; })
+          .finally(() => { nappi.disabled = false; nappi.textContent = 'SEND APPLICATION'; });
       });
       $('haku-kopioi').addEventListener('click', () => {
         const ta = $('haku-teksti');
