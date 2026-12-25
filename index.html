@@ -720,6 +720,44 @@ table.stand.porssi td.liiga{font-family:'Saira Condensed',sans-serif;font-weight
   display:flex;align-items:center;justify-content:center;font-size:12px;color:#fff;
 }
 
+/* ================= WATCH SPIRIT (videorivi, 25.12.2026) ================= */
+.ws-alue{margin-bottom:34px}
+.ws-alue .panel-head{padding:12px 9% 12px 90px}
+.ws-rivi{display:grid;grid-template-columns:repeat(var(--n,6),minmax(0,220px));justify-content:center;gap:16px;list-style:none}
+.ws-kortti{
+  display:block;width:100%;padding:0;border:0;background:none;color:inherit;font:inherit;text-align:left;cursor:pointer;
+}
+.ws-kuva{
+  display:block;position:relative;aspect-ratio:9/16;border-radius:12px;overflow:hidden;
+  border:1.5px solid transparent;
+  background:linear-gradient(180deg,#0f2148,#081226) padding-box,linear-gradient(160deg,#9fb0c5,#3a4a63,#c6d1de) border-box;
+  box-shadow:0 10px 26px rgba(0,0,0,.55);transition:transform .16s ease,box-shadow .16s ease;
+}
+.ws-kuva img{width:100%;height:100%;object-fit:cover;display:block}
+.ws-kuva i{
+  position:absolute;right:8px;bottom:8px;width:34px;height:34px;border-radius:50%;
+  display:flex;align-items:center;justify-content:center;font-style:normal;font-size:12px;color:#fff;padding-left:2px;
+  border:2px solid transparent;background:radial-gradient(circle at 35% 30%,#1d5fd8,#0b1e46) padding-box,var(--metal) border-box;
+}
+.ws-kortti:hover .ws-kuva{transform:translateY(-3px);box-shadow:0 14px 30px rgba(0,0,0,.6),0 0 20px rgba(63,140,255,.4)}
+.ws-kortti:focus-visible{outline:2px solid var(--blue-bright);outline-offset:4px;border-radius:12px}
+.ws-nimi{display:block;margin-top:11px;font-family:'Saira Condensed',sans-serif;font-weight:700;font-size:18px;line-height:1.15;letter-spacing:.02em;color:#fff}
+.ws-selite{display:block;margin-top:3px;font-size:14px;line-height:1.35;color:var(--muted)}
+.ws-haku{display:flex;align-items:center;justify-content:center;gap:22px;flex-wrap:wrap;margin-top:22px}
+.ws-haku p{font-size:16px;font-weight:600;color:var(--text)}
+.ws-ikkuna{max-width:400px;width:100%;margin:auto 0;position:relative;padding:34px 14px 16px}
+.ws-soitin{position:relative;aspect-ratio:9/16;max-height:calc(100dvh - 210px);margin:0 auto;border-radius:10px;overflow:hidden;background:#000}
+.ws-soitin iframe{position:absolute;inset:0;width:100%;height:100%;border:0}
+.ws-ikkuna .videonappi{display:flex;justify-content:center;margin-top:14px}
+#ws-tausta .haku-sulje{min-width:44px;min-height:44px}
+@media (max-width:1000px){
+  .ws-alue .panel-head{padding-left:60px}
+  .ws-rivi{display:flex;justify-content:flex-start;overflow-x:auto;scroll-snap-type:x proximity;gap:12px;padding-bottom:10px;scrollbar-width:thin;scrollbar-color:#3a4a7d transparent}
+  .ws-rivi li{flex:0 0 clamp(150px,42vw,210px);scroll-snap-align:start}
+}
+@media (max-width:760px){ .ws-alue .panel-head{padding:11px 26px 11px 18px} }
+@media (prefers-reduced-motion:reduce){ .ws-kuva{transition:none} }
+
 /* ================= FOOTER ================= */
 
 /* ================= SHOP (Fourthwall) ================= */
@@ -1193,6 +1231,21 @@ footer{
   </div>
 </section>
 </div><!-- /topbg -->
+
+<!-- WATCH SPIRIT (videorivi) -->
+<section class="wrap ws-alue" id="watch" style="display:none">
+  <div class="panel metal">
+    <div class="panel-head">
+      <h3>WATCH SPIRIT</h3>
+      <a href="https://www.youtube.com/@SpiritOfHockeyFinland" target="_blank" rel="noopener">ALL VIDEOS ›</a>
+    </div>
+    <ul class="ws-rivi" id="ws-rivi"></ul>
+    <div class="ws-haku">
+      <p>Want to play here in 2027–28?</p>
+      <a class="videonappi" href="#apply">APPLY FOR THE ROSTER</a>
+    </div>
+  </div>
+</section>
 
 <!-- NEWS (piilossa kunnes sisallossa on juttuja) -->
 <section class="wrap uutisalue" id="news" style="display:none">
@@ -2946,6 +2999,51 @@ footer{
       })
       .catch(() => {});
   }
+})();
+</script>
+
+<!-- WATCH SPIRIT: soitin -->
+<div class="haku-tausta" id="ws-tausta" role="dialog" aria-modal="true" aria-label="Video">
+  <div class="ws-ikkuna metal">
+    <button type="button" class="haku-sulje" id="ws-sulje" aria-label="Close">✕</button>
+    <div class="ws-soitin" id="ws-soitin"></div>
+    <a class="videonappi" id="ws-hae" href="#apply">APPLY FOR 2027–28</a>
+  </div>
+</div>
+<script>
+(function(){
+  /* videolista: SpiritTube/tyokalut/videot_osio.py. alkaen = video on YouTubessa yksityinen siihen asti */
+  const VIDEOT = [{"id": "BXA3QzYyLJo", "nimi": "Finnish hockey vs North America", "selite": "Player interview", "alkaen": "2026-12-26T17:05:00+02:00"}, {"id": "UYl1nOUQB2A", "nimi": "Inside the locker room", "selite": "Up 7–3, two periods to go", "alkaen": "2026-12-27T17:05:00+02:00"}, {"id": "ifS9Ls2MSx0", "nimi": "Down 3–6. Watch this.", "selite": "Spirit U20 vs LäKi", "alkaen": ""}, {"id": "yMlX9R9XDxw", "nimi": "Leevi Kilpi ties the game", "selite": "Spirit U20 vs LäKi", "alkaen": ""}, {"id": "COmPscUWfSI", "nimi": "Easton Lapham scores", "selite": "Spirit U20 vs LäKi", "alkaen": ""}, {"id": "11NgRXu6Sw8", "nimi": "One on one. Three goals.", "selite": "Spirit U20", "alkaen": "2026-12-25T17:05:00+02:00"}, {"id": "WlA5rgE41DM", "nimi": "Heavy Ice Christmas", "selite": "Santa joins the team", "alkaen": ""}];
+  const $ = id => document.getElementById(id), rivi = $('ws-rivi'), tausta = $('ws-tausta'), soitin = $('ws-soitin');
+  const nyt = Date.now(), nakyvat = VIDEOT.filter(v => !v.alkaen || Date.parse(v.alkaen) <= nyt).slice(0, 6);
+  if(!nakyvat.length) return;
+  rivi.style.setProperty('--n', nakyvat.length);
+  nakyvat.forEach(v => {
+    const li = document.createElement('li'), b = document.createElement('button'), kuva = document.createElement('span'),
+      img = document.createElement('img'), t = document.createElement('i'), n = document.createElement('span'), s = document.createElement('span');
+    b.type = 'button'; b.className = 'ws-kortti'; b.setAttribute('aria-label', 'Play video: ' + v.nimi);
+    kuva.className = 'ws-kuva'; n.className = 'ws-nimi'; s.className = 'ws-selite';
+    img.alt = ''; img.loading = 'lazy';
+    img.onerror = () => { img.onerror = null; img.src = 'https://i.ytimg.com/vi/' + v.id + '/hqdefault.jpg'; };
+    img.src = 'https://i.ytimg.com/vi/' + v.id + '/oardefault.jpg';
+    t.textContent = '▶'; t.setAttribute('aria-hidden', 'true'); n.textContent = v.nimi; s.textContent = v.selite;
+    kuva.append(img, t); b.append(kuva, n, s); li.append(b); rivi.append(li);
+    b.addEventListener('click', () => {
+      if(document.getElementById('ed-tyyli')) return; /* editorin esikatselu */
+      const f = document.createElement('iframe');
+      f.src = 'https://www.youtube-nocookie.com/embed/' + v.id + '?autoplay=1&rel=0&playsinline=1';
+      f.title = v.nimi; f.allow = 'autoplay; encrypted-media; picture-in-picture; web-share'; f.allowFullscreen = true;
+      f.referrerPolicy = 'strict-origin-when-cross-origin';
+      soitin.replaceChildren(f); tausta.classList.add('auki'); avaaja = b; $('ws-sulje').focus();
+    });
+  });
+  let avaaja = null;
+  const sulje = palauta => { if(!tausta.classList.contains('auki')) return; tausta.classList.remove('auki'); soitin.replaceChildren(); if(palauta && avaaja) avaaja.focus(); };
+  $('ws-sulje').addEventListener('click', () => sulje(true));
+  $('ws-hae').addEventListener('click', () => sulje(false)); /* hakulomake aukeaa sivun omasta #apply-kuuntelijasta */
+  tausta.addEventListener('click', ev => { if(ev.target === tausta) sulje(true); });
+  document.addEventListener('keydown', ev => { if(ev.key === 'Escape') sulje(true); });
+  $('watch').style.display = '';
 })();
 </script>
 
