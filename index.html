@@ -743,42 +743,83 @@ table.stand.porssi td.liiga{font-family:'Saira Condensed',sans-serif;font-weight
   display:flex;align-items:center;justify-content:center;font-size:12px;color:#fff;
 }
 
-/* ================= WATCH SPIRIT (videorivi, 25.12.2026) ================= */
+/* ================= WATCH SPIRIT (videot, 27.12.2026) ================= */
 .ws-alue{margin-bottom:34px}
 .ws-alue .panel-head{padding:12px 9% 12px 90px}
-.ws-rivi{display:grid;grid-template-columns:repeat(var(--n,6),minmax(0,220px));justify-content:center;gap:16px;list-style:none}
-.ws-kortti{
-  display:block;width:100%;padding:0;border:0;background:none;color:inherit;font:inherit;text-align:left;cursor:pointer;
-}
+.ws-kehys{position:relative}
+.ws-rivi{display:flex;gap:18px;list-style:none;overflow-x:auto;scroll-snap-type:x mandatory;scrollbar-width:none;padding:6px 2px 4px;margin:0}
+.ws-rivi::-webkit-scrollbar{display:none}
+.ws-rivi li{flex:0 0 calc((100% - 72px)/5);scroll-snap-align:start;min-width:0}
+.ws-kortti{display:block;width:100%;padding:0;border:0;background:none;color:inherit;font:inherit;text-align:left;cursor:pointer}
 .ws-kuva{
   display:block;position:relative;aspect-ratio:9/16;border-radius:12px;overflow:hidden;
   border:1.5px solid transparent;
   background:linear-gradient(180deg,#0f2148,#081226) padding-box,linear-gradient(160deg,#9fb0c5,#3a4a63,#c6d1de) border-box;
   box-shadow:0 10px 26px rgba(0,0,0,.55);transition:transform .16s ease,box-shadow .16s ease;
 }
+.ws-pitka .ws-kuva{aspect-ratio:16/9}
 .ws-kuva img{width:100%;height:100%;object-fit:cover;display:block}
 .ws-kuva i{
-  position:absolute;right:8px;bottom:8px;width:34px;height:34px;border-radius:50%;
-  display:flex;align-items:center;justify-content:center;font-style:normal;font-size:12px;color:#fff;padding-left:2px;
+  position:absolute;right:7px;bottom:7px;width:36px;height:36px;border-radius:50%;
+  display:flex;align-items:center;justify-content:center;font-style:normal;font-size:13px;color:#fff;padding-left:2px;
   border:2px solid transparent;background:radial-gradient(circle at 35% 30%,#1d5fd8,#0b1e46) padding-box,var(--metal) border-box;
+}
+.ws-uusi{
+  display:inline-block;margin-right:8px;padding:1px 8px;border-radius:4px;background:#fff;color:#0b1e46;
+  font-family:'Saira Condensed',sans-serif;font-weight:700;font-size:14px;letter-spacing:.06em;
 }
 .ws-kortti:hover .ws-kuva{transform:translateY(-3px);box-shadow:0 14px 30px rgba(0,0,0,.6),0 0 20px rgba(63,140,255,.4)}
 .ws-kortti:focus-visible{outline:2px solid var(--blue-bright);outline-offset:4px;border-radius:12px}
-.ws-nimi{display:block;margin-top:11px;font-family:'Saira Condensed',sans-serif;font-weight:700;font-size:18px;line-height:1.15;letter-spacing:.02em;color:#fff}
-.ws-selite{display:block;margin-top:3px;font-size:14px;line-height:1.35;color:var(--muted)}
-.ws-haku{display:flex;align-items:center;justify-content:center;gap:22px;flex-wrap:wrap;margin-top:22px}
-.ws-haku p{font-size:16px;font-weight:600;color:var(--text)}
-.ws-ikkuna{max-width:400px;width:100%;margin:auto 0;position:relative;padding:34px 14px 16px}
-.ws-soitin{position:relative;aspect-ratio:9/16;max-height:calc(100dvh - 210px);margin:0 auto;border-radius:10px;overflow:hidden;background:#000}
+.ws-nimi{display:block;margin-top:12px;font-family:'Saira Condensed',sans-serif;font-weight:700;font-size:20px;line-height:1.15;letter-spacing:.02em;color:#fff}
+.ws-selite{display:block;margin-top:3px;font-size:15px;line-height:1.35;color:var(--muted)}
+.ws-nuoli{
+  position:absolute;top:calc(50% - 62px);width:52px;height:52px;border-radius:50%;z-index:2;cursor:pointer;color:#fff;font-size:26px;line-height:1;
+  display:flex;align-items:center;justify-content:center;
+  border:2px solid transparent;background:radial-gradient(circle at 35% 30%,#1d5fd8,#0b1e46) padding-box,var(--metal) border-box;box-shadow:0 6px 18px rgba(0,0,0,.6);
+}
+.ws-nuoli[hidden]{display:none}
+.ws-nuoli.vasen{left:-14px}.ws-nuoli.oikea{right:-14px}
+.ws-nuoli:focus-visible,.ws-seuraa a:focus-visible{outline:2px solid var(--blue-bright);outline-offset:3px}
+.ws-ala{display:grid;grid-template-columns:1fr 1fr minmax(270px,.8fr);gap:22px;margin-top:30px;align-items:start}
+.ws-ala ul{display:contents;list-style:none}
+.ws-seuraa h4{font-family:'Saira Condensed',sans-serif;font-weight:700;font-size:20px;letter-spacing:.06em;color:#fff;margin:0 0 10px}
+.ws-seuraa ul{display:grid;grid-template-columns:1fr;gap:8px;list-style:none;margin:0;padding:0}
+.ws-seuraa a:not(.videonappi){
+  display:flex;align-items:baseline;justify-content:space-between;gap:10px;min-height:44px;padding:10px 14px;border-radius:9px;text-decoration:none;
+  background:rgba(63,140,255,.10);box-shadow:inset 0 0 0 1px rgba(159,176,197,.32);
+}
+.ws-seuraa a:not(.videonappi):hover{background:rgba(63,140,255,.24)}
+.ws-seuraa b{font-family:'Saira Condensed',sans-serif;font-weight:700;font-size:18px;letter-spacing:.04em;color:#fff}
+.ws-seuraa a span{font-size:14px;color:var(--muted);overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.ws-haku{display:flex;align-items:center;justify-content:center;gap:22px;flex-wrap:wrap;margin-top:26px}
+.ws-haku p{font-size:17px;font-weight:600;color:var(--text)}
+.ws-ikkuna{max-width:440px;width:100%;margin:auto 0;position:relative;padding:34px 14px 16px}
+.ws-ikkuna.vaaka{max-width:1040px}
+.ws-soitin{position:relative;aspect-ratio:9/16;max-height:calc(100dvh - 250px);margin:0 auto;border-radius:10px;overflow:hidden;background:#000}
+.vaaka .ws-soitin{aspect-ratio:16/9}
 .ws-soitin iframe{position:absolute;inset:0;width:100%;height:100%;border:0}
-.ws-ikkuna .videonappi{display:flex;justify-content:center;margin-top:14px}
+.ws-ohjaus{display:flex;align-items:center;justify-content:space-between;gap:12px;margin-top:12px}
+.ws-ohjaus p{flex:1;text-align:center;font-family:'Saira Condensed',sans-serif;font-weight:700;font-size:18px;line-height:1.15;color:#fff}
+.ws-ohjaus button{min-width:48px;min-height:48px;border-radius:50%;border:2px solid transparent;color:#fff;font-size:24px;line-height:1;cursor:pointer;background:radial-gradient(circle at 35% 30%,#1d5fd8,#0b1e46) padding-box,var(--metal) border-box}
+.ws-ikkuna .videonappi{display:flex;justify-content:center;margin-top:12px}
 #ws-tausta .haku-sulje{min-width:44px;min-height:44px}
 @media (max-width:1000px){
   .ws-alue .panel-head{padding-left:60px}
-  .ws-rivi{display:flex;justify-content:flex-start;overflow-x:auto;scroll-snap-type:x proximity;gap:12px;padding-bottom:10px;scrollbar-width:thin;scrollbar-color:#3a4a7d transparent}
-  .ws-rivi li{flex:0 0 clamp(150px,42vw,210px);scroll-snap-align:start}
+  .ws-rivi li{flex-basis:calc((100% - 36px)/3)}
+  .ws-ala{grid-template-columns:1fr 1fr}
+  .ws-seuraa{grid-column:1/-1}
+  .ws-seuraa ul{grid-template-columns:1fr 1fr}
 }
-@media (max-width:760px){ .ws-alue .panel-head{padding:11px 26px 11px 18px} }
+@media (max-width:760px){
+  .ws-alue .panel-head{padding:11px 26px 11px 18px}
+  .ws-rivi{gap:14px}
+  .ws-rivi li{flex-basis:78%}
+  .ws-nuoli{display:none}
+  .ws-ala{grid-template-columns:1fr;gap:20px}
+  .ws-nimi{font-size:22px}
+  .ws-seuraa a:not(.videonappi){flex-direction:column;align-items:flex-start;gap:1px}
+  .ws-seuraa a span{max-width:100%;font-size:13px}
+}
 @media (prefers-reduced-motion:reduce){ .ws-kuva{transition:none} }
 
 /* ================= FOOTER ================= */
@@ -1279,14 +1320,30 @@ footer{
 </section>
 </div><!-- /topbg -->
 
-<!-- WATCH SPIRIT (videorivi) -->
+<!-- WATCH SPIRIT (videot) -->
 <section class="wrap ws-alue" id="watch" style="display:none">
   <div class="panel metal">
     <div class="panel-head">
       <h3>WATCH SPIRIT</h3>
       <a href="https://www.youtube.com/@SpiritOfHockeyFinland" target="_blank" rel="noopener">ALL VIDEOS ›</a>
     </div>
-    <ul class="ws-rivi" id="ws-rivi"></ul>
+    <div class="ws-kehys">
+      <button type="button" class="ws-nuoli vasen" id="ws-vasen" aria-label="Previous videos" hidden>‹</button>
+      <ul class="ws-rivi" id="ws-rivi"></ul>
+      <button type="button" class="ws-nuoli oikea" id="ws-oikea" aria-label="More videos" hidden>›</button>
+    </div>
+    <div class="ws-ala">
+      <ul id="ws-pitkat"></ul>
+      <div class="ws-seuraa">
+        <h4>FOLLOW THE TEAM</h4>
+        <ul>
+          <li><a href="https://www.youtube.com/@SpiritOfHockeyFinland" target="_blank" rel="noopener"><b>YouTube</b><span>@SpiritOfHockeyFinland</span></a></li>
+          <li><a href="https://www.tiktok.com/@spiritu20" target="_blank" rel="noopener"><b>TikTok</b><span>@spiritu20</span></a></li>
+          <li><a href="https://www.instagram.com/spiritu20/" target="_blank" rel="noopener"><b>Instagram</b><span>@spiritu20</span></a></li>
+          <li><a href="https://www.snapchat.com/@spirithockeyfi" target="_blank" rel="noopener"><b>Snapchat</b><span>@spirithockeyfi</span></a></li>
+        </ul>
+      </div>
+    </div>
     <div class="ws-haku">
       <p>Want to play here in 2027–28?</p>
       <a class="videonappi" href="#apply">APPLY FOR THE ROSTER</a>
@@ -3102,46 +3159,74 @@ footer{
 
 <!-- WATCH SPIRIT: soitin -->
 <div class="haku-tausta" id="ws-tausta" role="dialog" aria-modal="true" aria-label="Video">
-  <div class="ws-ikkuna metal">
+  <div class="ws-ikkuna metal" id="ws-ikkuna">
     <button type="button" class="haku-sulje" id="ws-sulje" aria-label="Close">✕</button>
     <div class="ws-soitin" id="ws-soitin"></div>
+    <div class="ws-ohjaus">
+      <button type="button" id="ws-ed" aria-label="Previous video">‹</button>
+      <p id="ws-otsikko" aria-live="polite"></p>
+      <button type="button" id="ws-seur" aria-label="Next video">›</button>
+    </div>
     <a class="videonappi" id="ws-hae" href="#apply">APPLY FOR 2027–28</a>
   </div>
 </div>
+<script src="videot.js"></script>
 <script>
 (function(){
-  /* videolista: SpiritTube/tyokalut/videot_osio.py. alkaen = video on YouTubessa yksityinen siihen asti */
-  const VIDEOT = [{"id": "BXA3QzYyLJo", "nimi": "Finnish hockey vs North America", "selite": "Player interview", "alkaen": "2026-12-26T17:05:00+02:00"}, {"id": "UYl1nOUQB2A", "nimi": "Inside the locker room", "selite": "Up 7–3, two periods to go", "alkaen": "2026-12-27T17:05:00+02:00"}, {"id": "ifS9Ls2MSx0", "nimi": "Down 3–6. Watch this.", "selite": "Spirit U20 vs LäKi", "alkaen": ""}, {"id": "yMlX9R9XDxw", "nimi": "Leevi Kilpi ties the game", "selite": "Spirit U20 vs LäKi", "alkaen": ""}, {"id": "COmPscUWfSI", "nimi": "Easton Lapham scores", "selite": "Spirit U20 vs LäKi", "alkaen": ""}, {"id": "11NgRXu6Sw8", "nimi": "One on one. Three goals.", "selite": "Spirit U20", "alkaen": "2026-12-25T17:05:00+02:00"}, {"id": "WlA5rgE41DM", "nimi": "Heavy Ice Christmas", "selite": "Santa joins the team", "alkaen": ""}];
-  const $ = id => document.getElementById(id), rivi = $('ws-rivi'), tausta = $('ws-tausta'), soitin = $('ws-soitin');
-  const nyt = Date.now(), nakyvat = VIDEOT.filter(v => !v.alkaen || Date.parse(v.alkaen) <= nyt).slice(0, 6);
-  if(!nakyvat.length) return;
-  rivi.style.setProperty('--n', nakyvat.length);
-  nakyvat.forEach(v => {
+  /* videolista: videot.js (SpiritTube/tyokalut/videorivi2.py). alkaen = video on YouTubessa yksityinen siihen asti */
+  const $ = id => document.getElementById(id), rivi = $('ws-rivi'), tausta = $('ws-tausta'), soitin = $('ws-soitin'), nyt = Date.now();
+  const VIDEOT = (window.SPIRIT_VIDEOT || []).filter(v => Date.parse(v.alkaen) <= nyt).sort((a, b) => Date.parse(b.alkaen) - Date.parse(a.alkaen));
+  const pystyt = VIDEOT.filter(v => !v.pitka).slice(0, 15), pitkat = VIDEOT.filter(v => v.pitka).slice(0, 2);
+  if(!pystyt.length) return;
+  let avaaja = null, lista = [], kohta = 0;
+  const nayta = () => {
+    const v = lista[kohta], f = document.createElement('iframe');
+    f.src = 'https://www.youtube-nocookie.com/embed/' + v.id + '?autoplay=1&rel=0&playsinline=1';
+    f.title = v.nimi; f.allow = 'autoplay; encrypted-media; picture-in-picture; web-share'; f.allowFullscreen = true;
+    f.referrerPolicy = 'strict-origin-when-cross-origin';
+    $('ws-ikkuna').classList.toggle('vaaka', !!v.pitka);
+    soitin.replaceChildren(f); $('ws-otsikko').textContent = v.nimi;
+    $('ws-ed').style.visibility = kohta > 0 ? '' : 'hidden'; $('ws-seur').style.visibility = kohta < lista.length - 1 ? '' : 'hidden';
+  };
+  const siirry = n => { if(kohta + n >= 0 && kohta + n < lista.length){ kohta += n; nayta(); } };
+  const kortti = (v, joukko) => {
     const li = document.createElement('li'), b = document.createElement('button'), kuva = document.createElement('span'),
       img = document.createElement('img'), t = document.createElement('i'), n = document.createElement('span'), s = document.createElement('span');
     b.type = 'button'; b.className = 'ws-kortti'; b.setAttribute('aria-label', 'Play video: ' + v.nimi);
+    if(v.pitka) li.className = 'ws-pitka';
     kuva.className = 'ws-kuva'; n.className = 'ws-nimi'; s.className = 'ws-selite';
+    const osoite = k => 'https://i.ytimg.com/vi/' + v.id + '/' + k + '.jpg';
     img.alt = ''; img.loading = 'lazy';
-    img.onerror = () => { img.onerror = null; img.src = 'https://i.ytimg.com/vi/' + v.id + '/hqdefault.jpg'; };
-    img.src = 'https://i.ytimg.com/vi/' + v.id + '/oardefault.jpg';
+    img.onerror = () => { img.onerror = null; img.src = osoite('hqdefault'); };
+    /* poistettu tai yksityinen video: YouTube antaa 120 pisteen harmaan kuvan, kortti pois */
+    img.onload = () => { if(img.naturalWidth <= 120){ const k = joukko.indexOf(v); if(k >= 0) joukko.splice(k, 1); li.remove(); nuolet(); } };
+    img.src = osoite(v.pitka ? 'maxresdefault' : 'oardefault');
     t.textContent = '▶'; t.setAttribute('aria-hidden', 'true'); n.textContent = v.nimi; s.textContent = v.selite;
-    kuva.append(img, t); b.append(kuva, n, s); li.append(b); rivi.append(li);
+    kuva.append(img, t);
+    if(nyt - Date.parse(v.alkaen) < 24 * 3600e3){ const u = document.createElement('span'); u.className = 'ws-uusi'; u.textContent = 'NEW'; s.prepend(u); }
+    b.append(kuva, n, s); li.append(b);
     b.addEventListener('click', () => {
       if(document.getElementById('ed-tyyli')) return; /* editorin esikatselu */
-      const f = document.createElement('iframe');
-      f.src = 'https://www.youtube-nocookie.com/embed/' + v.id + '?autoplay=1&rel=0&playsinline=1';
-      f.title = v.nimi; f.allow = 'autoplay; encrypted-media; picture-in-picture; web-share'; f.allowFullscreen = true;
-      f.referrerPolicy = 'strict-origin-when-cross-origin';
-      soitin.replaceChildren(f); tausta.classList.add('auki'); avaaja = b; $('ws-sulje').focus();
+      avaaja = b; lista = joukko; kohta = joukko.indexOf(v); nayta(); tausta.classList.add('auki'); $('ws-sulje').focus();
     });
-  });
-  let avaaja = null;
+    return li;
+  };
+  const nuolet = () => { $('ws-vasen').hidden = rivi.scrollLeft < 8; $('ws-oikea').hidden = rivi.scrollLeft + rivi.clientWidth > rivi.scrollWidth - 8; };
+  const vierita = n => rivi.scrollBy({left: n * rivi.clientWidth * .8, behavior: matchMedia('(prefers-reduced-motion:reduce)').matches ? 'auto' : 'smooth'});
+  $('ws-vasen').addEventListener('click', () => vierita(-1)); $('ws-oikea').addEventListener('click', () => vierita(1));
+  rivi.addEventListener('scroll', nuolet, {passive: true}); addEventListener('resize', nuolet);
   const sulje = palauta => { if(!tausta.classList.contains('auki')) return; tausta.classList.remove('auki'); soitin.replaceChildren(); if(palauta && avaaja) avaaja.focus(); };
+  $('ws-ed').addEventListener('click', () => siirry(-1)); $('ws-seur').addEventListener('click', () => siirry(1));
   $('ws-sulje').addEventListener('click', () => sulje(true));
   $('ws-hae').addEventListener('click', () => sulje(false)); /* hakulomake aukeaa sivun omasta #apply-kuuntelijasta */
   tausta.addEventListener('click', ev => { if(ev.target === tausta) sulje(true); });
-  document.addEventListener('keydown', ev => { if(ev.key === 'Escape') sulje(true); });
+  document.addEventListener('keydown', ev => {
+    if(!tausta.classList.contains('auki')) return;
+    if(ev.key === 'Escape') sulje(true); else if(ev.key === 'ArrowLeft') siirry(-1); else if(ev.key === 'ArrowRight') siirry(1);
+  });
   $('watch').style.display = '';
+  rivi.append(...pystyt.map(v => kortti(v, pystyt))); $('ws-pitkat').append(...pitkat.map(v => kortti(v, pitkat)));
+  nuolet();
 })();
 </script>
 
