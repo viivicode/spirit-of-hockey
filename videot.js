@@ -1,5 +1,6 @@
 /* WATCH SPIRIT -videolista. Tekee: SpiritTube/tyokalut/videorivi2.py */
 window.SPIRIT_VIDEOT = [
+  {"id": "Hp2uLwXkw-k", "nimi": "Stick? What stick?", "selite": "Endika Fernandez scores anyway", "alkaen": "2026-12-28T09:00:00+02:00"},
   {"id": "rHH9Ambu318", "nimi": "Pablo Puertas: Down by one", "selite": "Spirit U20 vs LäKi", "alkaen": "2026-12-27T19:00:00+02:00"},
   {"id": "UYl1nOUQB2A", "nimi": "Inside the locker room", "selite": "Up 7–3, two periods to go", "alkaen": "2026-12-27T17:00:00+02:00"},
   {"id": "ag5PAxhNAzE", "nimi": "Elias Lauren: best saves vs LäKi", "selite": "Goalie highlights", "alkaen": "2026-12-26T20:00:00+02:00", "pitka": 1},
