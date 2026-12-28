@@ -1,5 +1,6 @@
 /* WATCH SPIRIT -videolista. Tekee: SpiritTube/tyokalut/videorivi2.py */
 window.SPIRIT_VIDEOT = [
+  {"id": "PX-nL2MZV2k", "nimi": "Miska Podschivalow: under pressure", "selite": "Goalie highlights · Uplakers", "alkaen": "2026-12-28T20:00:00+02:00", "pitka": 1},
   {"id": "Eg9Tfloddc4", "nimi": "Leevi Kilpi: Opens the scoring", "selite": "Spirit U20 vs Uplakers", "alkaen": "2026-12-28T19:00:00+02:00"},
   {"id": "Hp2uLwXkw-k", "nimi": "Stick? What stick?", "selite": "Endika Fernandez scores anyway", "alkaen": "2026-12-28T09:00:00+02:00"},
   {"id": "rHH9Ambu318", "nimi": "Pablo Puertas: Down by one", "selite": "Spirit U20 vs LäKi", "alkaen": "2026-12-27T19:00:00+02:00"},
