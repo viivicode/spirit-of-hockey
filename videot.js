@@ -1,5 +1,6 @@
 /* WATCH SPIRIT -videolista. Tekee: SpiritTube/tyokalut/videorivi2.py */
 window.SPIRIT_VIDEOT = [
+  {"id": "Le093ynTVRA", "nimi": "The coach warned them about #97", "selite": "Game Story · Uplakers vs Spirit U20", "alkaen": "2026-12-29T20:00:00+02:00", "pitka": 1},
   {"id": "cCLrN5aIUNw", "nimi": "Curtez Giroux: Completes the hat trick", "selite": "Spirit U20 vs Uplakers", "alkaen": "2026-12-29T19:00:00+02:00"},
   {"id": "9d8no1BciCI", "nimi": "Living with your teammates in Finland", "selite": "Off the ice", "alkaen": "2026-12-29T17:00:00+02:00"},
   {"id": "PX-nL2MZV2k", "nimi": "Miska Podschivalow: under pressure", "selite": "Goalie highlights · Uplakers", "alkaen": "2026-12-28T20:00:00+02:00", "pitka": 1},
