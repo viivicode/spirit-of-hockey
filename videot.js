@@ -1,5 +1,6 @@
 /* WATCH SPIRIT -videolista. Tekee: SpiritTube/tyokalut/videorivi2.py */
 window.SPIRIT_VIDEOT = [
+  {"id": "yfoNFBsMs4I", "nimi": "Can Spirit Hold On?", "selite": "Uplakers vs Spirit of Hockey", "alkaen": "2026-12-30T20:00:00+02:00", "pitka": 1},
   {"id": "_LoJilGkCIU", "nimi": "Matias Perez Pastorino: First-period goal", "selite": "Spirit U20 vs Uplakers", "alkaen": "2026-12-30T19:00:00+02:00"},
   {"id": "Le093ynTVRA", "nimi": "The coach warned them about #97", "selite": "Game Story · Uplakers vs Spirit U20", "alkaen": "2026-12-29T20:00:00+02:00", "pitka": 1},
   {"id": "cCLrN5aIUNw", "nimi": "Curtez Giroux: Completes the hat trick", "selite": "Spirit U20 vs Uplakers", "alkaen": "2026-12-29T19:00:00+02:00"},
