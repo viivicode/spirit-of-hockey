@@ -1316,7 +1316,7 @@ footer{
     <nav class="mainnav" id="nav-valikko"><a href="/">HOME</a><a href="/#team">TEAM</a><a href="/#schedule">SCHEDULE</a><a href="/#standings">STANDINGS</a><a href="/#apply">APPLY</a><a href="/refer/" aria-current="page" class="active aktiivinen">REFER</a><a href="/refer/#contact">CONTACT</a></nav>
   </div>
 </header>
-<section class="wrap rs"><div class="rs-yla"><div><h1 class="chrome">REFER A PLAYER,<br>EARN €500</h1><p>We are looking for hard-working, motivated and ambitious players with good manners for season 2027–28. If you know one, send us your details and theirs. We will contact the player.</p><a class="videonappi" href="/refer/#lomake">REFER A PLAYER</a></div><div class="rs-video"><img src="/refer/refer-earn.jpg" width="1280" height="720" alt="Earn €500: refer a player to Spirit of Hockey"></div></div><div class="metal suos haku" aria-modal="true" aria-labelledby="suos-otsikko" style="position: static; max-height: none; overflow: visible; transform: none; width: 100%; box-sizing: border-box;">
+<main><section class="wrap rs"><div class="rs-yla"><div><h1 class="chrome">REFER A PLAYER,<br>EARN €500</h1><p>We are looking for hard-working, motivated and ambitious players with good manners for season 2027–28. If you know one, send us your details and theirs. We will contact the player.</p><a class="videonappi" href="/refer/#lomake">REFER A PLAYER</a></div><div class="rs-video"><img src="/refer/refer-earn.jpg" width="1280" height="720" alt="Earn €500: refer a player to Spirit of Hockey"></div></div><div class="metal suos haku" style="position: static; max-height: none; overflow: visible; transform: none; width: 100%; box-sizing: border-box;">
     
     
     <div id="suos-alku">
@@ -1332,7 +1332,7 @@ footer{
           
           
         </div>
-        <form id="lomake" class="suos-lomakeosa" style="order: 0;">
+        <noscript><p class="haku-seloste">This form needs JavaScript. You can also write to eetu.kilpi@spiritofhockey.fi.</p></noscript><form method="post" id="lomake" class="suos-lomakeosa" style="order: 0;">
           
           
           
@@ -1372,7 +1372,7 @@ footer{
       <p class="haku-seloste">We will contact the player and mention your name. When the player has signed with us and paid the season fee, we will email you about the reward.</p>
       <button type="button" class="haku-varanappi" id="suos-toinen">Refer another player</button>
     </div>
-  </div></section>
+  </div></section></main>
 </div>
 <footer id="contact">
   <div class="wrap foot-row">
@@ -1418,7 +1418,7 @@ footer{
       $('suos-alku').style.display = 'none'; $('suos-valmis').style.display = ''; $('suos-valmis').focus(); $('suos-valmis').scrollIntoView({block: 'center'});
     }, er => {
       virhe.textContent = er.message === 'p_yhteys' ? "If the player is under 18, please give a parent's email or phone number. If the player is 18 or older, add the year of birth."
-        : er.message === 'sposti' ? 'Please check your email address.' : 'We could not send your referral right now. Please try again in a moment, or write to eetu.kilpi@spiritofhockey.fi.';
+        : er.message === 'sposti' ? 'Please check your email address.' : er.message === 'raja' ? 'You have sent several referrals in a short time. Please try again in an hour.' : 'We could not send your referral right now. Please try again in a moment, or write to eetu.kilpi@spiritofhockey.fi.';
       virhe.style.display = '';
     }).finally(() => { nappi.disabled = false; nappi.textContent = 'SEND'; });
   });

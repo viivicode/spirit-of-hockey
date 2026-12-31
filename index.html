@@ -866,6 +866,13 @@ table.stand.porssi td.liiga{font-family:'Saira Condensed',sans-serif;font-weight
 }
 .ktuote-hinta{margin-top:5px;font-size:14px;font-weight:700;color:#5fb0ff;letter-spacing:.04em}
 .kauppa-nappirivi{display:flex;justify-content:center;margin-top:22px}
+.refer-alue{--kots:110px}
+.refer-rivi{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:34px;align-items:center;padding:6px 16px 10px}
+.refer-rivi p{font-size:17px;line-height:1.55;margin:0 0 14px;color:var(--text)}
+.refer-rivi .videonappi{margin-top:6px}
+.refer-kuva{display:block;border-radius:10px;overflow:hidden;border:2px solid var(--blue-bright);line-height:0}
+.refer-kuva img{width:100%;height:auto;display:block}
+@media (max-width:820px){ .refer-alue{--kots:50px} .refer-rivi{grid-template-columns:1fr;gap:18px;padding:4px 4px 8px} .refer-kuva{order:-1} }
 .kauppa-lataa{text-align:center;color:var(--muted);font-size:14px;padding:14px 0}
 
 /* ================= LIVE COMMENTARY ================= */
@@ -1579,6 +1586,23 @@ footer{
       <h3 id="arvot-otsikko"></h3>
     </div>
     <div class="arvotekstit" id="arvot-tekstit"></div>
+  </div>
+</section>
+
+<!-- REFER 500 (Janne 31.12.2026: oma ikkuna shopin yläpuolelle; lomake on sivulla refer/index.html) -->
+<section class="wrap kauppaalue refer-alue" id="refer500">
+  <div class="panel metal">
+    <div class="panel-head">
+      <h3>REFER A PLAYER, EARN €500</h3>
+    </div>
+    <div class="refer-rivi">
+      <div>
+        <p>Know a hard-working, motivated player with good manners? Send us your details and theirs, and we will contact the player.</p>
+        <p>We pay you €500 when the player has signed with us and paid the season fee.</p>
+        <a class="videonappi" href="/refer/">REFER A PLAYER</a>
+      </div>
+      <a class="refer-kuva" href="/refer/" aria-label="Refer a player and earn €500"><img src="/refer/refer-earn.jpg" width="1280" height="720" alt="" loading="lazy"></a>
+    </div>
   </div>
 </section>
 
