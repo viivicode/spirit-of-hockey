@@ -1,5 +1,6 @@
 /* WATCH SPIRIT -videolista. Tekee: SpiritTube/tyokalut/videorivi2.py */
 window.SPIRIT_VIDEOT = [
+  {"id": "o3GWSsRzZPE", "nimi": "6 Players. 4 Countries. One Team.", "selite": "Spirit of Hockey U20", "alkaen": "2026-12-31T17:00:00+02:00"},
   {"id": "gTQh4Hd7C7w", "nimi": "Know a Player? Earn €500", "selite": "Spirit of Hockey U20 Finland", "alkaen": "2026-12-31T08:38:00+02:00", "pitka": 1},
   {"id": "yfoNFBsMs4I", "nimi": "Can Spirit Hold On?", "selite": "Uplakers vs Spirit of Hockey", "alkaen": "2026-12-30T20:00:00+02:00", "pitka": 1},
   {"id": "_LoJilGkCIU", "nimi": "Matias Perez Pastorino: First-period goal", "selite": "Spirit U20 vs Uplakers", "alkaen": "2026-12-30T19:00:00+02:00"},
