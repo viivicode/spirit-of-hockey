@@ -1,5 +1,6 @@
 /* WATCH SPIRIT -videolista. Tekee: SpiritTube/tyokalut/videorivi2.py */
 window.SPIRIT_VIDEOT = [
+  {"id": "iAjkp0izgDw", "nimi": "The First Game of the Season Looked Lost", "selite": "Game Story", "alkaen": "2026-12-31T20:00:00+02:00", "pitka": 1},
   {"id": "LX4Gs5I0TT8", "nimi": "Leevi Kilpi: Hat trick in the first", "selite": "Spirit U20 vs Uplakers", "alkaen": "2026-12-31T19:00:00+02:00"},
   {"id": "o3GWSsRzZPE", "nimi": "6 Players. 4 Countries. One Team.", "selite": "Spirit of Hockey U20", "alkaen": "2026-12-31T17:00:00+02:00"},
   {"id": "gTQh4Hd7C7w", "nimi": "Know a Player? Earn €500", "selite": "Spirit of Hockey U20 Finland", "alkaen": "2026-12-31T08:38:00+02:00", "pitka": 1},
