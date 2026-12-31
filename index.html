@@ -1364,7 +1364,7 @@ footer{
       <p>Want to play here in 2027–28?</p>
       <a class="videonappi" href="#apply">APPLY FOR THE ROSTER</a>
       <p>Know a player who belongs here?</p>
-      <a class="videonappi" href="#refer">REFER A PLAYER, EARN €500</a>
+      <a class="videonappi" href="/refer/">REFER A PLAYER, EARN €500</a>
     </div>
   </div>
 </section>
@@ -3150,15 +3150,15 @@ footer{
       };
       const osoiteAuki = () => {
         if(editorissa()) return;
-        if(location.hash === '#refer') suosAuki();
-        else if(location.hash === '#apply' && suosKoodi) hakuAuki();
+        if(location.hash === '#refer') location.replace('/refer/' + location.search);   /* 31.12.2026: suosittelulla on oma sivu refer/index.html */
+        else if(location.hash === '#apply') hakuAuki();
       };
       $('suos-sulje').addEventListener('click', suosKiinni);
       suosTausta.addEventListener('click', ev => { if(ev.target === suosTausta) suosKiinni(); });
       document.addEventListener('keydown', ev => { if(ev.key === 'Escape') suosKiinni(); });
       document.addEventListener('click', ev => {
         const a = !editorissa() && ev.target && ev.target.closest ? ev.target.closest('a') : null;
-        if(a && (a.getAttribute('href') || '').slice(-6) === '#refer'){ ev.preventDefault(); suosAuki(); }
+        if(a && (a.getAttribute('href') || '').slice(-6) === '#refer'){ ev.preventDefault(); location.href = '/refer/'; }
       });
       window.addEventListener('hashchange', osoiteAuki);
       $('suos-lomake').addEventListener('submit', ev => {
