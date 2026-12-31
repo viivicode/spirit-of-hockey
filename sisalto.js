@@ -17,6 +17,7 @@ const SISALTO = {
     { teksti: "SCHEDULE", linkki: "#schedule", aktiivinen: false },
     { teksti: "STANDINGS", linkki: "#standings", aktiivinen: false },
     { teksti: "APPLY", linkki: "#apply", aktiivinen: false },
+    { teksti: "REFER", linkki: "#refer", aktiivinen: false },
     { teksti: "CONTACT", linkki: "#contact", aktiivinen: false }
   ],
 
