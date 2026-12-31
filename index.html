@@ -3174,7 +3174,7 @@ footer{
           f.elements.p_lupa.checked = false;
           $('suos-alku').style.display = 'none'; $('suos-valmis').style.display = ''; $('suos-valmis').focus();
         }, er => {
-          virhe.textContent = er.message === 'p_yhteys' ? "The player is under 18. Please give a parent's email or phone number, or leave the contact field empty."
+          virhe.textContent = er.message === 'p_yhteys' ? "If the player is under 18, please give a parent's email or phone number. If the player is 18 or older, add the year of birth."
             : er.message === 'sposti' ? 'Please check your email address.' : 'We could not send your referral right now. Please try again in a moment, or write to ' + hakuAsetus().sposti + '.';
           virhe.style.display = '';
         }).finally(() => { nappi.disabled = false; nappi.textContent = 'SEND'; });
