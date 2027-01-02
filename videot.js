@@ -1,5 +1,7 @@
 /* WATCH SPIRIT -videolista. Tekee: SpiritTube/tyokalut/videorivi2.py */
 window.SPIRIT_VIDEOT = [
+  {"id": "AGXUCPzWwdQ", "nimi": "Earn €500: How to Refer a Hockey Player", "selite": "U20 Hockey Finland", "alkaen": "2027-01-02T11:57:00+02:00"},
+  {"id": "MXfOXN0hCGk", "nimi": "Earn €500: How to Refer a Hockey Player", "selite": "Spirit of Hockey U20 Finland", "alkaen": "2027-01-02T11:56:00+02:00", "pitka": 1},
   {"id": "d5PwdW-MP08", "nimi": "Know a Player in Canada, USA or Europe? Earn €500", "selite": "U20 Hockey Finland", "alkaen": "2027-01-02T10:56:00+02:00"},
   {"id": "sqjPWrXdFeA", "nimi": "Know a Player in Canada, USA or Europe? Earn €500", "selite": "U20 Hockey Finland", "alkaen": "2027-01-02T10:56:00+02:00", "pitka": 1},
   {"id": "tcxCr8iSySo", "nimi": "Know a Player? Earn €500", "selite": "Spirit of Hockey U20 Finland", "alkaen": "2027-01-01T20:03:00+02:00"},
