@@ -1,7 +1,6 @@
 /* WATCH SPIRIT -videolista. Tekee: SpiritTube/tyokalut/videorivi2.py */
 window.SPIRIT_VIDEOT = [
   {"id": "AGXUCPzWwdQ", "nimi": "Earn €500: How to Refer a Hockey Player", "selite": "U20 Hockey Finland", "alkaen": "2027-01-02T11:57:00+02:00"},
-  {"id": "MXfOXN0hCGk", "nimi": "Earn €500: How to Refer a Hockey Player", "selite": "Spirit of Hockey U20 Finland", "alkaen": "2027-01-02T11:56:00+02:00", "pitka": 1},
   {"id": "NRG7MXQmRvE", "nimi": "Easton Lapham: Goal No. 8", "selite": "Spirit U20 vs Uplakers", "alkaen": "2027-01-01T19:00:00+02:00"},
   {"id": "YJQ2ZWZOj0c", "nimi": "A Week as a U20 Hockey Player in Finland", "selite": "Spirit of Hockey", "alkaen": "2027-01-01T17:00:00+02:00"},
   {"id": "iAjkp0izgDw", "nimi": "The First Game of the Season Looked Lost", "selite": "Game Story", "alkaen": "2026-12-31T20:00:00+02:00", "pitka": 1},
