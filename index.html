@@ -3352,10 +3352,12 @@ footer{
     kuva.className = 'ws-kuva'; n.className = 'ws-nimi'; s.className = 'ws-selite';
     const osoite = k => 'https://i.ytimg.com/vi/' + v.id + '/' + k + '.jpg';
     img.alt = ''; img.loading = 'lazy';
-    img.onerror = () => { img.onerror = null; img.src = osoite('hqdefault'); };
-    /* poistettu tai yksityinen video: YouTube antaa 120 pisteen harmaan kuvan, kortti pois */
-    img.onload = () => { if(img.naturalWidth <= 120){ const k = joukko.indexOf(v); if(k >= 0) joukko.splice(k, 1); li.remove(); nuolet(); } };
-    img.src = osoite(v.pitka ? 'maxresdefault' : 'oardefault');
+    /* oma kansi ensin (sardefault), vasta sitten YouTuben poimima ruutu. Poistettu tai yksityinen video antaa aina 120 pisteen harmaan kuvan, silloin kortti pois */
+    const kuvat = v.pitka ? ['maxresdefault', 'hqdefault'] : ['sardefault', 'oardefault', 'hqdefault'];
+    const seuraava = () => { kuvat.shift(); if(kuvat.length) img.src = osoite(kuvat[0]); return kuvat.length; };
+    img.onerror = seuraava;
+    img.onload = () => { if(img.naturalWidth <= 120 && !seuraava()){ const k = joukko.indexOf(v); if(k >= 0) joukko.splice(k, 1); li.remove(); nuolet(); } };
+    img.src = osoite(kuvat[0]);
     t.textContent = '▶'; t.setAttribute('aria-hidden', 'true'); n.textContent = v.nimi; s.textContent = v.selite;
     kuva.append(img, t);
     if(nyt - Date.parse(v.alkaen) < 24 * 3600e3){ const u = document.createElement('span'); u.className = 'ws-uusi'; u.textContent = 'NEW'; s.prepend(u); }
